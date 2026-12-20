@@ -148,7 +148,6 @@ body.frost .card{border-color:rgba(230,245,255,.75);box-shadow:0 0 22px rgba(200
 </main>
 <div id="toast"></div>
 <script>
-// [қазақша, русский, lat, lon]
 const C=[["Астана","Астана",51.13,71.43],["Алматы","Алматы",43.24,76.89],["Шымкент","Шымкент",42.32,69.59],["Қарағанды","Караганда",49.8,73.1],["Ақтөбе","Актобе",50.28,57.21],["Тараз","Тараз",42.9,71.37],["Павлодар","Павлодар",52.29,76.97],["Өскемен","Усть-Каменогорск",49.95,82.61],["Семей","Семей",50.42,80.25],["Атырау","Атырау",47.11,51.92],["Қостанай","Костанай",53.21,63.63],["Қызылорда","Кызылорда",44.85,65.51],["Орал","Уральск",51.23,51.37],["Петропавл","Петропавловск",54.87,69.15],["Ақтау","Актау",43.65,51.15],["Теміртау","Темиртау",50.05,72.96],["Түркістан","Туркестан",43.3,68.25],["Көкшетау","Кокшетау",53.28,69.38],["Талдықорған","Талдыкорган",45.02,78.37],["Екібастұз","Экибастуз",51.73,75.32],["Рудный","Рудный",52.97,63.12],["Жезқазған","Жезказган",47.78,67.77],["Балқаш","Балхаш",46.84,74.98],["Қонаев","Конаев",43.87,77.07],["Кентау","Кентау",43.52,68.51],["Арқалық","Аркалык",50.25,66.91],["Лисаковск","Лисаковск",52.54,62.5],["Ақсу","Аксу",52.04,76.92],["Степногор","Степногорск",52.35,71.88],["Жаңаөзен","Жанаозен",43.34,52.86],["Сәтбаев","Сатпаев",47.9,67.53],["Риддер","Риддер",50.35,83.51],["Атбасар","Атбасар",51.8,68.35],["Шу","Шу",43.6,73.76],["Сарыағаш","Сарыагаш",41.45,69.17],["Жетісай","Жетысай",40.77,68.33],["Хромтау","Хромтау",50.25,58.44],["Шалқар","Шалкар",47.83,59.6],["Байқоңыр","Байконур",45.62,63.31],["Арал","Аральск",46.79,61.67],["Жаңатас","Жанатас",43.57,69.75],["Қаратау","Каратау",43.18,70.46],["Зайсан","Зайсан",47.47,84.88],["Аягөз","Аягоз",47.97,80.44],["Шардара","Шардара",41.25,67.97],["Ерейментау","Ерейментау",51.62,73.1],["Бурабай","Щучинск",52.93,70.2],["Қаскелең","Каскелен",43.2,76.62],["Талғар","Талгар",43.3,77.24],["Текелі","Текели",44.85,78.77],["Жаркент","Жаркент",44.16,79.98],["Сарқан","Саркан",45.41,79.92],["Құлсары","Кулсары",46.98,54.02],["Қандыағаш","Кандыагаш",49.47,57.42],["Бейнеу","Бейнеу",45.31,55.2],["Форт-Шевченко","Форт-Шевченко",44.51,50.26],["Үштөбе","Уштобе",45.25,77.98],["Мақтаарал","Мактаарал",41.43,68.8],["Ақкөл","Акколь",45.05,70.95]];
 
 const D={
@@ -175,7 +174,7 @@ kk:{
   nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",
   re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",
   eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",
-  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in"]
+  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in","GEM (Канада)"]
 },
 ru:{
   ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
@@ -197,23 +196,22 @@ ru:{
   cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Уточнённый",
   ns:"Источники",ag:"Согласованность",hi:"Высокая",mid:"Средняя",lo:"Низкая",
   nf:"Город не найден.",se:"Ошибка поиска.",mk:"Сайт создал:",
-  nd:"Данные не получены.",nh:"Откройте файл в своём браузері (Chrome, Safari). Проверьте интернет.",
+  nd:"Данные не получены.",nh:"Откройте файл в своём браузере (Chrome, Safari). Проверьте интернет.",
   re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",
   eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",
-  s:["ICON (Германия)","GFS (США)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in"]
+  s:["ICON (Германия)","GFS (США)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in","GEM (Канада)"]
 }};
 
 const WMO={0:["Ясно","Ашық","☀️"],1:["Малооблачно","Негізінен ашық","🌤️"],2:["Переменная облачность","Ауыспалы бұлтты","⛅"],3:["Облачно","Бұлтты","☁️"],45:["Туман","Тұман","🌫️"],51:["Морось","Сіркіреген жаңбыр","🌦️"],61:["Дождь","Жаңбыр","🌧️"],67:["Ледяной дождь","Мұзды жаңбыр","🌧️"],71:["Снег","Қар","🌨️"],80:["Ливень","Нөсер","🌦️"],85:["Снегопад","Қарлы нөсер","❄️"],95:["Гроза","Найзағай","⛈️"]};
 const wcat=c=>c>=95?95:c>=85?85:c>=80?80:c>=71?71:c>=66?67:c>=61?61:c>=51?51:c>=45?45:c;
 const W=c=>WMO[wcat(c)]||WMO[3];
 const med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
-const mode=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return +Object.keys(m).sort((x,y)=>m[y]-m[x])[0]};
+const mode=a=>{if(!a.length)return 3;const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return +Object.keys(m).sort((x,y)=>m[y]-m[x])[0]};
 const R=x=>x==null||isNaN(x)?"—":Math.round(x);
 const T=x=>x==null||isNaN(x)?"—":(Math.round(x)>0?"+":"")+Math.round(x)+"°";
 const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
-const g=(o,k,m)=>o[k]??o[k+"_"+m];
-const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
-const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025"];
+const F=u=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
+const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025","gem_seamless"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
 let lang="kk",S=null,favs=[],dark=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
@@ -269,7 +267,6 @@ function dayLabel(iso,i){
   return `${L().wd[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`;
 }
 
-// Таңдаулы қалалар
 const favKey=(item)=>item.idx!=null?"i"+item.idx:`c${item.lat.toFixed(2)},${item.lon.toFixed(2)}`;
 function isFav(item){return favs.some(f=>favKey(f)===favKey(item))}
 function toggleFav(){
@@ -294,7 +291,6 @@ window.openFav=(i)=>{
   if(f.idx!=null)pick(f.idx);else load(f.name,f.lat,f.lon,null);
 };
 
-// Ауа райы анимациясы
 const cv=document.getElementById("fx"),cx=cv.getContext("2d");let FR=0;const SP=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),s:Math.random()}));let P=[],km="",raf=0,fl=0,cw=0,ch=0;
 function rs(){cw=cv.width=innerWidth;ch=cv.height=innerHeight}addEventListener("resize",rs);rs();
 function fx(c,day){
@@ -375,7 +371,6 @@ const ny=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return(m==11&&n>=1
 const winter=()=>FR||km=="snow"||ny();
 setInterval(()=>{if(winter())santa()},24000);
 
-// ---- Жер сілкінісі ----
 let A={quakes:[]};const seen=new Set();
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function quakes(){
@@ -411,19 +406,21 @@ addEventListener("hashchange",showAlerts);
 const bn=document.getElementById("bn");
 if("Notification" in window){bn.textContent=Notification.permission==="granted"?"🔔":"🔕";bn.onclick=()=>Notification.requestPermission().then(p=>bn.textContent=p==="granted"?"🔔":"🔕")}else bn.style.display="none";
 
-// ---- API ----
 async function om(lat,lon,m){
- const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day,uv_index,visibility&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=7&models=${m}`);
- if(!r.ok)throw 0;const d=await r.json();
+ const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day,uv_index,visibility&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=7${m?"&models="+m:""}`);
+ if(!r.ok)throw 0;
+ const d=await r.json();
+ const c=d.current||{},h=d.hourly||{},dy=d.daily||{};
+ const val=(o,k)=>o[k]??(m?o[k+"_"+m]:undefined);
  return{
-  t:g(d.current,"temperature_2m",m),f:g(d.current,"apparent_temperature",m),
-  h:g(d.current,"relative_humidity_2m",m),w:g(d.current,"wind_speed_10m",m),
-  wd:g(d.current,"wind_direction_10m",m),p:g(d.current,"pressure_msl",m),
-  c:g(d.current,"weather_code",m),day:d.current.is_day,time:d.current.time,
-  uv:g(d.current,"uv_index",m),vis:g(d.current,"visibility",m),
-  ht:g(d.hourly,"temperature_2m",m),hc:g(d.hourly,"weather_code",m),hp:g(d.hourly,"precipitation_probability",m),htime:d.hourly.time,
-  dtime:d.daily.time,dc:g(d.daily,"weather_code",m),dmx:g(d.daily,"temperature_2m_max",m),dmn:g(d.daily,"temperature_2m_min",m),dp:g(d.daily,"precipitation_probability_max",m),
-  mx:g(d.daily,"temperature_2m_max",m)[0],mn:g(d.daily,"temperature_2m_min",m)[0],sr:d.daily.sunrise[0],ss:d.daily.sunset[0]
+  t:val(c,"temperature_2m"),f:val(c,"apparent_temperature"),
+  h:val(c,"relative_humidity_2m"),w:val(c,"wind_speed_10m"),
+  wd:val(c,"wind_direction_10m"),p:val(c,"pressure_msl"),
+  c:val(c,"weather_code"),day:c.is_day??1,time:c.time||"",
+  uv:val(c,"uv_index"),vis:val(c,"visibility"),
+  ht:val(h,"temperature_2m")||[],hc:val(h,"weather_code")||[],hp:val(h,"precipitation_probability")||[],htime:h.time||[],
+  dtime:dy.time||[],dc:val(dy,"weather_code")||[],dmx:val(dy,"temperature_2m_max")||[],dmn:val(dy,"temperature_2m_min")||[],dp:val(dy,"precipitation_probability_max")||[],
+  mx:(val(dy,"temperature_2m_max")||[])[0],mn:(val(dy,"temperature_2m_min")||[])[0],sr:(dy.sunrise||[])[0]||"",ss:(dy.sunset||[])[0]||""
  };
 }
 async function aqiFetch(lat,lon){
@@ -456,13 +453,16 @@ async function load(name,lat,lon,idx){
  out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
  try{localStorage.setItem("city",JSON.stringify({idx,name,lat,lon}))}catch(e){}
  const jobs=[
-  ...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),
+  om(lat,lon,OM[0]).then(v=>({i:0,v})),
+  om(lat,lon,OM[1]).then(v=>({i:1,v})),
+  om(lat,lon,OM[2]).then(v=>({i:2,v})),
   met(lat,lon).then(v=>({i:3,v,nohour:1})),
-  wttr(lat,lon).then(v=>({i:4,v,nohour:1}))
+  wttr(lat,lon).then(v=>({i:4,v,nohour:1})),
+  om(lat,lon,OM[3]).then(v=>({i:5,v}))
  ];
  const [all,aq]=await Promise.all([Promise.allSettled(jobs),aqiFetch(lat,lon).catch(()=>null)]);
  const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
- S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i])),aqi:aq};
+ S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4,5].filter(i=>!ok(all[i])),aqi:aq};
  bref.classList.remove("spin");
  renderFavs();render();checkAlerts();
 }
@@ -477,14 +477,14 @@ function render(){
  const codes=V.map(v=>v.c).filter(c=>c!=null).map(wcat),mainCode=codes.length?mode(codes):3,w=W(mainCode);
 
  let hours=[];
- if(base){
+ if(base&&base.htime.length){
   const idx=Math.max(0,base.htime.findIndex(x=>x>=base.time.slice(0,13)));
   for(let i=idx;i<idx+12&&i<base.htime.length;i++)
    hours.push({time:base.htime[i].slice(11,16),t:med(O.map(o=>o.ht?.[i])),c:mode(O.map(o=>wcat(o.hc?.[i]??3))),p:med(O.map(o=>o.hp?.[i]))});
  }
 
  let days=[];
- if(base&&base.dtime){
+ if(base&&base.dtime.length){
   for(let i=0;i<Math.min(7,base.dtime.length);i++){
    days.push({
     dt:dayLabel(base.dtime[i],i),
@@ -547,7 +547,7 @@ function render(){
   <div>☀️ ${l.uv}<b>${uvi[0]}</b><small>${uvi[1]}</small></div>
   <div>👀 ${l.vis}<b>${visKm!=null?visKm+" "+l.km:"—"}</b></div>
   <div>🌡️ ${l.pr}<b>${pr==null?"—":R(pr*0.750062)} ${l.mm}</b></div>
-  <div style="grid-column:span 2">🌅 ${l.sun}<b>${base?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div>
+  <div style="grid-column:span 2">🌅 ${l.sun}<b>${base&&base.sr?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div>
  </div></div>
 
  ${aqi?`<div class="card"><h2>${l.aqiT}</h2><div class="aqi-box"><div><b style="font-size:24px">${Math.round(S.aqi.aqi)}</b> <span style="opacity:.85;font-size:13px">PM2.5: ${N(S.aqi.pm25)} · PM10: ${N(S.aqi.pm10)}</span></div><span class="aqi-badge ${aqi[1]}">${aqi[0]}</span></div></div>`:""}
@@ -557,7 +557,7 @@ function render(){
   ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
   ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
   <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
-  <div class="row"><span>${l.ns}: ${res.length}/5</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
+  <div class="row"><span>${l.ns}: ${res.length}/6</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
  </div>`;
  }catch(e){out.innerHTML=`<div class="card">${l.re}${e.message}</div>`}
 }
@@ -588,7 +588,7 @@ q.onchange=async()=>{
 };
 let s=null;try{s=JSON.parse(localStorage.getItem("city"))}catch(e){}
 ui();
-if(s&&s.lat!=null&&(s.idx==null||C[s.idx]))load(s.name,s.lat,s.lon,s.idx);else pick(0);
+if(s&&s.lat!=null&&(s.idx==null||C[s.idx]))load(s.name,s.lat,s.lon,s.idx);else pick(11);
 </script>
 </body>
 </html>
