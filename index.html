@@ -175,7 +175,7 @@ kk:{
   nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",
   re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",
   eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",
-  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","Фондық модель"]
+  s:["MET Norway (Норвегия)","ECMWF (Еуропа)","GFS (АҚШ)","ICON (Германия)","GEM (Канада)"]
 },
 ru:{
   ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
@@ -200,7 +200,7 @@ ru:{
   nd:"Данные не получены.",nh:"Откройте файл в своём браузере (Chrome, Safari). Проверьте интернет.",
   re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",
   eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",
-  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","Фоновая модель"]
+  s:["MET Norway (Норвегия)","ECMWF (Еуропа)","GFS (АҚШ)","ICON (Германия)","GEM (Канада)"]
 }};
 
 const WMO={0:["Ясно","Ашық","☀️"],1:["Малооблачно","Негізінен ашық","🌤️"],2:["Переменная облачность","Ауыспалы бұлтты","⛅"],3:["Облачно","Бұлтты","☁️"],45:["Туман","Тұман","🌫️"],51:["Морось","Сіркіреген жаңбыр","🌦️"],61:["Дождь","Жаңбыр","🌧️"],67:["Ледяной дождь","Мұзды жаңбыр","🌧️"],71:["Снег","Қар","🌨️"],80:["Ливень","Нөсер","🌦️"],85:["Снегопад","Қарлы нөсер","❄️"],95:["Гроза","Найзағай","⛈️"]};
@@ -213,7 +213,7 @@ const T=x=>x==null||isNaN(x)?"—":(Math.round(x)>0?"+":"")+Math.round(x)+"°";
 const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
 const g=(o,k,m)=>o[k]??o[k+"_"+m];
 const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
-const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025"];
+const OM=["ecmwf_ifs025","gfs_seamless","icon_seamless","gem_seamless"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
 let lang="kk",S=null,favs=[],dark=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
@@ -433,14 +433,26 @@ async function aqiFetch(lat,lon){
 }
 async function met(lat,lon){
  const r=await F(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`);
- if(!r.ok)throw 0;const d=await r.json();const x=d.properties.timeseries[0].data,i=x.instant.details;
+ if(!r.ok)throw 0;const d=await r.json();const series=d.properties.timeseries;const x=series[0].data,i=x.instant.details;
  const s=(x.next_1_hours?.summary.symbol_code||"cloudy").split("_")[0];
  const c=s.includes("thunder")?95:s.includes("snow")?71:s.includes("sleet")?67:s.includes("rain")?61:s=="clearsky"?0:s=="fair"?1:s=="partlycloudy"?2:s=="fog"?45:3;
  const v=Math.pow(i.wind_speed*3.6,.16),wc=13.12+0.6215*i.air_temperature-11.37*v+0.3965*i.air_temperature*v;
- return{t:i.air_temperature,f:i.air_temperature<=10&&i.wind_speed>1.3?wc:i.air_temperature,h:i.relative_humidity,w:i.wind_speed,wd:i.wind_from_direction,p:i.air_pressure_at_sea_level,c};
-}
-async function bgModel(lat,lon){
- return om(lat,lon,"gem_seamless");
+ const htime=[],ht=[],hc=[],hp=[];
+ for(let k=0;k<Math.min(24,series.length);k++){
+  const item=series[k],det=item.data.instant.details,n1=item.data.next_1_hours;
+  const sym=(n1?.summary.symbol_code||"cloudy").split("_")[0];
+  const scode=sym.includes("thunder")?95:sym.includes("snow")?71:sym.includes("sleet")?67:sym.includes("rain")?61:sym=="clearsky"?0:sym=="fair"?1:sym=="partlycloudy"?2:sym=="fog"?45:3;
+  htime.push(item.time.slice(0,16));
+  ht.push(det.air_temperature);
+  hc.push(scode);
+  hp.push(n1?.details?.probability_of_precipitation??0);
+ }
+ return{
+  t:i.air_temperature,f:i.air_temperature<=10&&i.wind_speed>1.3?wc:i.air_temperature,
+  h:i.relative_humidity,w:i.wind_speed,wd:i.wind_from_direction,p:i.air_pressure_at_sea_level,
+  c,day:series[0].time.includes("T")?1:1,time:series[0].time.slice(0,16),
+  htime,ht,hc,hp
+ };
 }
 
 let shareText="";
@@ -455,9 +467,8 @@ async function load(name,lat,lon,idx){
  out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
  try{localStorage.setItem("city",JSON.stringify({idx,name,lat,lon}))}catch(e){}
  const jobs=[
-  ...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),
-  met(lat,lon).then(v=>({i:3,v,nohour:1})),
-  bgModel(lat,lon).then(v=>({i:4,v,hidden:1}))
+  met(lat,lon).then(v=>({i:0,v,primary:1})),
+  ...OM.map((m,idxM)=>om(lat,lon,m).then(v=>({i:idxM+1,v})))
  ];
  const [all,aq]=await Promise.all([Promise.allSettled(jobs),aqiFetch(lat,lon).catch(()=>null)]);
  const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
@@ -471,12 +482,16 @@ function render(){
  if(!S.res.length){out.innerHTML=`<div class="card"><b>${l.nd}</b><br><span class="small">${l.nh}</span></div>`;return}
  const name=S.idx!=null?C[S.idx][ci()]:S.name;
  try{
- const res=S.res,visibleRes=res.filter(r=>!r.hidden),V=res.map(r=>r.v),O=res.filter(r=>!r.nohour).map(r=>r.v),base=O[0];
- const t=med(V.map(v=>v.t)),f=med(V.map(v=>v.f))??t,ts=V.map(v=>v.t),spread=Math.max(...ts)-Math.min(...ts);
- const codes=V.map(v=>v.c).filter(c=>c!=null).map(wcat),mainCode=codes.length?mode(codes):3,w=W(mainCode);
+ const res=S.res,V=res.map(r=>r.v),O=res.filter(r=>r.v.dtime).map(r=>r.v);
+ const primary=res.find(r=>r.primary)?.v||V[0],base=O[0]||primary;
+ const t=primary.t,f=primary.f??t,ts=V.map(v=>v.t),spread=Math.max(...ts)-Math.min(...ts);
+ const mainCode=primary.c!=null?wcat(primary.c):3,w=W(mainCode);
 
  let hours=[];
- if(base){
+ if(primary.htime&&primary.htime.length){
+  for(let i=0;i<Math.min(12,primary.htime.length);i++)
+   hours.push({time:primary.htime[i].slice(11,16),t:primary.ht?.[i],c:wcat(primary.hc?.[i]??3),p:primary.hp?.[i]});
+ }else if(base.htime){
   const idx=Math.max(0,base.htime.findIndex(x=>x>=base.time.slice(0,13)));
   for(let i=idx;i<idx+12&&i<base.htime.length;i++)
    hours.push({time:base.htime[i].slice(11,16),t:med(O.map(o=>o.ht?.[i])),c:mode(O.map(o=>wcat(o.hc?.[i]??3))),p:med(O.map(o=>o.hp?.[i]))});
@@ -495,14 +510,14 @@ function render(){
   }
  }
 
- const mx=med(O.map(o=>o.mx)),mn=med(O.map(o=>o.mn)),wind=med(V.map(v=>v.w)),wdeg=med(V.map(v=>v.wd)),pr=med(V.map(v=>v.p));
+ const mx=med(O.map(o=>o.mx)),mn=med(O.map(o=>o.mn)),wind=primary.w,wdeg=primary.wd,pr=primary.p;
  const uv=med(O.map(o=>o.uv)),visM=med(O.map(o=>o.vis)),visKm=visM!=null?(visM/1000).toFixed(1):null;
  const uvi=uvInfo(uv);
  const aqi=S.aqi?aqiInfo(S.aqi.aqi):null;
  const adv=clothAdvice(f,mainCode);
 
- const kd=fx(wcat(mainCode),base?base.day:1);
- document.body.className=base&&!base.day?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
+ const kd=fx(wcat(mainCode),base&&base.day!=null?base.day:1);
+ document.body.className=base&&base.day===0?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
  if(dark)document.body.classList.add("dark");
  const cold=Math.min(t,f),lv=cold<=-35?2:cold<=-25?1:0;FR=cold<=-10?1:0;
  if(FR)document.body.classList.add("frost");
@@ -510,8 +525,9 @@ function render(){
  const fp=FR?`<div class="pill fr">🥶 ${l.fr[FR&&cold<=-25?lv:0]} · ${T(cold)}<small>${l.ft}${cold<=-35?". "+l.fx:""}</small></div>`:"";
  const conf=spread<=1.5?[l.hi,"ok"]:spread<=3?[l.mid,""]:[l.lo,"bad"];
  const favOn=isFav(S);
+ const medT=med(V.map(v=>v.t)),medF=med(V.map(v=>v.f))??medT,medW=med(V.map(v=>v.w));
 
- shareText=`📍 ${name}\n${w[2]} ${T(t)} (${l.feels}: ${T(f)}) — ${w[lang=="ru"?0:1]}\n↑${T(mx)} / ↓${T(mn)} | 💨 ${N(wind)} ${l.ms} ${windDir(wdeg)}\n💧 ${R(med(V.map(v=>v.h)))}% | ☀️ УК: ${uvi[0]}`+(S.aqi?` | 🌿 AQI: ${Math.round(S.aqi.aqi)}`:"")+`\n${adv.ic} ${adv.txt}\n— ҚазАуаРайы`;
+ shareText=`📍 ${name}\n${w[2]} ${T(t)} (${l.feels}: ${T(f)}) — ${w[lang=="ru"?0:1]}\n↑${T(mx)} / ↓${T(mn)} | 💨 ${N(wind)} ${l.ms} ${windDir(wdeg)}\n💧 ${R(primary.h)}% | ☀️ УК: ${uvi[0]}`+(S.aqi?` | 🌿 AQI: ${Math.round(S.aqi.aqi)}`:"")+`\n${adv.ic} ${adv.txt}\n— ҚазАуаРайы`;
  const waUrl="https://wa.me/?text="+encodeURIComponent(shareText);
 
  out.innerHTML=`
@@ -540,22 +556,22 @@ function render(){
  ${days.length?`<div class="card"><h2>${l.d7}</h2><div class="days">${days.map(d=>`<div class="day"><div>${d.dt}</div><div class="ic">${W(d.c)[2]}</div><div class="pp">${d.p!=null?`☔${R(d.p)}%`:""}</div><div class="rng"><span>${T(d.mx)}</span><span class="mn">${T(d.mn)}</span></div></div>`).join("")}</div></div>`:""}
 
  <div class="card"><div class="grid">
-  <div>💧 ${l.hum}<b>${R(med(V.map(v=>v.h)))}%</b></div>
+  <div>💧 ${l.hum}<b>${R(primary.h)}%</b></div>
   <div>💨 ${l.wind}<b>${N(wind)} ${l.ms}</b></div>
   <div>🧭 ${l.wdir}<b>${windDir(wdeg)}</b></div>
   <div>☀️ ${l.uv}<b>${uvi[0]}</b><small>${uvi[1]}</small></div>
   <div>👀 ${l.vis}<b>${visKm!=null?visKm+" "+l.km:"—"}</b></div>
   <div>🌡️ ${l.pr}<b>${pr==null?"—":R(pr*0.750062)} ${l.mm}</b></div>
-  <div style="grid-column:span 2">🌅 ${l.sun}<b>${base?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div>
+  <div style="grid-column:span 2">🌅 ${l.sun}<b>${base&&base.sr?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div>
  </div></div>
 
  ${aqi?`<div class="card"><h2>${l.aqiT}</h2><div class="aqi-box"><div><b style="font-size:24px">${Math.round(S.aqi.aqi)}</b> <span style="opacity:.85;font-size:13px">PM2.5: ${N(S.aqi.pm25)} · PM10: ${N(S.aqi.pm10)}</span></div><span class="aqi-badge ${aqi[1]}">${aqi[0]}</span></div></div>`:""}
 
  <div class="card"><h2>${l.cmp}</h2>
   <table><tr><th>${l.src}</th><th>${l.tp}</th><th>${l.feels}</th><th>${l.wind}</th></tr>
-  ${visibleRes.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
-  ${S.failed.filter(i=>i!==4).map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
-  <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
+  ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
+  ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
+  <tr><td><b>${l.fin}</b></td><td><b>${T(medT)}</b></td><td><b>${T(medF)}</b></td><td><b>${N(medW)}</b></td></tr></table>
   <div class="row"><span>${l.ns}: ${res.length}/5</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
  </div>`;
  }catch(e){out.innerHTML=`<div class="card">${l.re}${e.message}</div>`}
