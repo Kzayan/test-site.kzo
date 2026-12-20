@@ -44,7 +44,14 @@ h1{font-size:28px;font-weight:700;letter-spacing:.2px}
 .sub{font-size:22px;font-weight:500}
 .small{opacity:.92;font-size:15px;line-height:1.6}
 .pill{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-size:15px}
-.share-row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.snow-badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.5);font-size:15px;font-weight:600}
+.snow-badge.yes{background:rgba(56,189,248,.45);border-color:#e0f2fe;box-shadow:0 0 18px rgba(186,230,253,.45)}
+.ru-links{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.ru-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.28);color:#fff;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);transition:.2s}
+.ru-btn:hover{background:rgba(15,23,42,.45)}
+.ru-btn.ya{background:rgba(255,204,0,.22);border-color:rgba(255,220,80,.65)}
+.ru-btn.gm{background:rgba(0,148,255,.25);border-color:rgba(120,200,255,.65)}
+.share-row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .btn-act{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
 .btn-act:hover{background:rgba(255,255,255,.32)}
 .btn-act.wa{background:rgba(37,211,102,.85);border-color:rgba(255,255,255,.6)}
@@ -168,13 +175,15 @@ kk:{
   cl_rain:"Қолшатыр немесе су өтпейтін күрте алуды ұмытпаңыз!",
   wa:"WhatsApp",copy:"Көшіру",copied:"Көшірілді!",
   favAdd:"Таңдаулыға қосылды ⭐",favRem:"Таңдаулыдан алынды",
+  snowYes:"❄️ Қар жауып тұр",rainYes:"🌧️ Жаңбыр / жауын-шашын",precipNo:"✨ Қазір жауын-шашын жоқ",
+  yaBtn:"Яндекс Погода (қар картасы)",gmBtn:"Gismeteo",
   cmp:"ДЕРЕККӨЗДЕР САЛЫСТЫРМАСЫ",src:"Көз",tp:"Темп.",na:"қолжетімсіз",fin:"Нақтыланған",
   ns:"Көздер",ag:"Сәйкестік",hi:"Жоғары",mid:"Орташа",lo:"Төмен",
   nf:"Қала табылмады.",se:"Іздеу қатесі.",mk:"Сайтты жасаған:",
   nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",
   re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",
   eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",
-  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in","GEM (Канада)"]
+  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in"]
 },
 ru:{
   ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
@@ -193,13 +202,15 @@ ru:{
   cl_rain:"Не забудьте зонт или дождевик!",
   wa:"WhatsApp",copy:"Копировать",copied:"Скопировано!",
   favAdd:"Добавлено в избранное ⭐",favRem:"Удалено из избранного",
+  snowYes:"❄️ Идёт снег",rainYes:"🌧️ Идёт дождь / осадки",precipNo:"✨ Сейчас без осадков",
+  yaBtn:"Яндекс Погода (карта осадков)",gmBtn:"Gismeteo",
   cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Уточнённый",
   ns:"Источники",ag:"Согласованность",hi:"Высокая",mid:"Средняя",lo:"Низкая",
   nf:"Город не найден.",se:"Ошибка поиска.",mk:"Сайт создал:",
   nd:"Данные не получены.",nh:"Откройте файл в своём браузере (Chrome, Safari). Проверьте интернет.",
   re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",
   eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",
-  s:["ICON (Германия)","GFS (США)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in","GEM (Канада)"]
+  s:["ICON (Германия)","GFS (США)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in"]
 }};
 
 const WMO={0:["Ясно","Ашық","☀️"],1:["Малооблачно","Негізінен ашық","🌤️"],2:["Переменная облачность","Ауыспалы бұлтты","⛅"],3:["Облачно","Бұлтты","☁️"],45:["Туман","Тұман","🌫️"],51:["Морось","Сіркіреген жаңбыр","🌦️"],61:["Дождь","Жаңбыр","🌧️"],67:["Ледяной дождь","Мұзды жаңбыр","🌧️"],71:["Снег","Қар","🌨️"],80:["Ливень","Нөсер","🌦️"],85:["Снегопад","Қарлы нөсер","❄️"],95:["Гроза","Найзағай","⛈️"]};
@@ -211,7 +222,7 @@ const R=x=>x==null||isNaN(x)?"—":Math.round(x);
 const T=x=>x==null||isNaN(x)?"—":(Math.round(x)>0?"+":"")+Math.round(x)+"°";
 const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
 const F=u=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
-const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025","gem_seamless"];
+const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
 let lang="kk",S=null,favs=[],dark=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
@@ -407,7 +418,7 @@ const bn=document.getElementById("bn");
 if("Notification" in window){bn.textContent=Notification.permission==="granted"?"🔔":"🔕";bn.onclick=()=>Notification.requestPermission().then(p=>bn.textContent=p==="granted"?"🔔":"🔕")}else bn.style.display="none";
 
 async function om(lat,lon,m){
- const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day,uv_index,visibility&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=7${m?"&models="+m:""}`);
+ const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day,uv_index,visibility,precipitation,snowfall&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=7${m?"&models="+m:""}`);
  if(!r.ok)throw 0;
  const d=await r.json();
  const c=d.current||{},h=d.hourly||{},dy=d.daily||{};
@@ -418,6 +429,7 @@ async function om(lat,lon,m){
   wd:val(c,"wind_direction_10m"),p:val(c,"pressure_msl"),
   c:val(c,"weather_code"),day:c.is_day??1,time:c.time||"",
   uv:val(c,"uv_index"),vis:val(c,"visibility"),
+  prcp:val(c,"precipitation")??0,snow:val(c,"snowfall")??0,
   ht:val(h,"temperature_2m")||[],hc:val(h,"weather_code")||[],hp:val(h,"precipitation_probability")||[],htime:h.time||[],
   dtime:dy.time||[],dc:val(dy,"weather_code")||[],dmx:val(dy,"temperature_2m_max")||[],dmn:val(dy,"temperature_2m_min")||[],dp:val(dy,"precipitation_probability_max")||[],
   mx:(val(dy,"temperature_2m_max")||[])[0],mn:(val(dy,"temperature_2m_min")||[])[0],sr:(dy.sunrise||[])[0]||"",ss:(dy.sunset||[])[0]||""
@@ -457,12 +469,11 @@ async function load(name,lat,lon,idx){
   om(lat,lon,OM[1]).then(v=>({i:1,v})),
   om(lat,lon,OM[2]).then(v=>({i:2,v})),
   met(lat,lon).then(v=>({i:3,v,nohour:1})),
-  wttr(lat,lon).then(v=>({i:4,v,nohour:1})),
-  om(lat,lon,OM[3]).then(v=>({i:5,v}))
+  wttr(lat,lon).then(v=>({i:4,v,nohour:1}))
  ];
  const [all,aq]=await Promise.all([Promise.allSettled(jobs),aqiFetch(lat,lon).catch(()=>null)]);
  const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
- S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4,5].filter(i=>!ok(all[i])),aqi:aq};
+ S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i])),aqi:aq};
  bref.classList.remove("spin");
  renderFavs();render();checkAlerts();
 }
@@ -471,10 +482,19 @@ function render(){
  if(!S)return;const l=L();
  if(!S.res.length){out.innerHTML=`<div class="card"><b>${l.nd}</b><br><span class="small">${l.nh}</span></div>`;return}
  const name=S.idx!=null?C[S.idx][ci()]:S.name;
+ const ruName=S.idx!=null?C[S.idx][1]:S.name;
  try{
  const res=S.res,V=res.map(r=>r.v),O=res.filter(r=>!r.nohour).map(r=>r.v),base=O[0];
  const t=med(V.map(v=>v.t)),f=med(V.map(v=>v.f))??t,ts=V.map(v=>v.t),spread=Math.max(...ts)-Math.min(...ts);
  const codes=V.map(v=>v.c).filter(c=>c!=null).map(wcat),mainCode=codes.length?mode(codes):3,w=W(mainCode);
+
+ const isSnow=wcat(mainCode)===71||wcat(mainCode)===85||O.some(o=>o.snow>0);
+ const isRain=!isSnow&&([51,61,67,80,95].includes(wcat(mainCode))||O.some(o=>o.prcp>0.1));
+ const precipBadge=isSnow
+   ? `<div class="snow-badge yes">${l.snowYes}</div>`
+   : isRain
+     ? `<div class="snow-badge yes">${l.rainYes}</div>`
+     : `<div class="snow-badge">${l.precipNo}</div>`;
 
  let hours=[];
  if(base&&base.htime.length){
@@ -512,6 +532,9 @@ function render(){
  const conf=spread<=1.5?[l.hi,"ok"]:spread<=3?[l.mid,""]:[l.lo,"bad"];
  const favOn=isFav(S);
 
+ const yaUrl=`https://yandex.ru/pogoda/?lat=${S.lat.toFixed(4)}&lon=${S.lon.toFixed(4)}`;
+ const gmUrl=`https://www.gismeteo.ru/search/${encodeURIComponent(ruName)}/`;
+
  shareText=`📍 ${name}\n${w[2]} ${T(t)} (${l.feels}: ${T(f)}) — ${w[lang=="ru"?0:1]}\n↑${T(mx)} / ↓${T(mn)} | 💨 ${N(wind)} ${l.ms} ${windDir(wdeg)}\n💧 ${R(med(V.map(v=>v.h)))}% | ☀️ УК: ${uvi[0]}`+(S.aqi?` | 🌿 AQI: ${Math.round(S.aqi.aqi)}`:"")+`\n${adv.ic} ${adv.txt}\n— ҚазАуаРайы`;
  const waUrl="https://wa.me/?text="+encodeURIComponent(shareText);
 
@@ -523,8 +546,13 @@ function render(){
   </div>
   <div class="big">${T(t)}</div>
   <div class="sub">${w[2]} ${w[lang=="ru"?0:1]}</div>
-  <div class="small">${mx!=null?`↑${T(mx)} / ↓${T(mn)}<br>`:""}${l.feels}: ${T(f)}${t-f>=3?l.wn:""}</div>
+  ${precipBadge}
+  <div class="small" style="margin-top:6px">${mx!=null?`↑${T(mx)} / ↓${T(mn)}<br>`:""}${l.feels}: ${T(f)}${t-f>=3?l.wn:""}</div>
   ${fp}
+  <div class="ru-links">
+    <a class="ru-btn ya" href="${yaUrl}" target="_blank" rel="noopener">❄️ ${l.yaBtn}</a>
+    <a class="ru-btn gm" href="${gmUrl}" target="_blank" rel="noopener">🌐 ${l.gmBtn}</a>
+  </div>
   <div class="share-row">
     <a class="btn-act wa" href="${waUrl}" target="_blank" rel="noopener">📤 ${l.wa}</a>
     <button class="btn-act" onclick="copyWeather()">📋 ${l.copy}</button>
@@ -557,7 +585,7 @@ function render(){
   ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
   ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
   <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
-  <div class="row"><span>${l.ns}: ${res.length}/6</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
+  <div class="row"><span>${l.ns}: ${res.length}/5</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
  </div>`;
  }catch(e){out.innerHTML=`<div class="card">${l.re}${e.message}</div>`}
 }
