@@ -175,7 +175,7 @@ kk:{
   nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",
   re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",
   eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",
-  s:["Météo-France (Франция)","ECMWF (Еуропа)","GFS (АҚШ)","KMA (Оңтүстік Корея)","GEM (Канада)"]
+  s:["JMA (Жапония)","ECMWF (Еуропа)","GFS (АҚШ)","Météo-France (Франция)","GEM (Канада)"]
 },
 ru:{
   ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
@@ -200,7 +200,7 @@ ru:{
   nd:"Данные не получены.",nh:"Откройте файл в своём браузере (Chrome, Safari). Проверьте интернет.",
   re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",
   eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",
-  s:["Météo-France (Франция)","ECMWF (Европа)","GFS (США)","KMA (Южная Корея)","GEM (Канада)"]
+  s:["JMA (Япония)","ECMWF (Европа)","GFS (США)","Météo-France (Франция)","GEM (Канада)"]
 }};
 
 const WMO={0:["Ясно","Ашық","☀️"],1:["Малооблачно","Негізінен ашық","🌤️"],2:["Переменная облачность","Ауыспалы бұлтты","⛅"],3:["Облачно","Бұлтты","☁️"],45:["Туман","Тұман","🌫️"],51:["Морось","Сіркіреген жаңбыр","🌦️"],61:["Дождь","Жаңбыр","🌧️"],67:["Ледяной дождь","Мұзды жаңбыр","🌧️"],71:["Снег","Қар","🌨️"],80:["Ливень","Нөсер","🌦️"],85:["Снегопад","Қарлы нөсер","❄️"],95:["Гроза","Найзағай","⛈️"]};
@@ -213,7 +213,7 @@ const T=x=>x==null||isNaN(x)?"—":(Math.round(x)>0?"+":"")+Math.round(x)+"°";
 const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
 const g=(o,k,m)=>o[k]??o[k+"_"+m];
 const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
-const MODELS=["meteofrance_seamless","ecmwf_ifs025","gfs_seamless","kma_seamless","gem_seamless"];
+const MODELS=["jma_seamless","ecmwf_ifs025","gfs_seamless","meteofrance_seamless","gem_seamless"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
 let lang="kk",S=null,favs=[],dark=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
@@ -464,8 +464,14 @@ function render(){
  let hours=[];
  if(primary.htime&&primary.htime.length){
   const hIdx=Math.max(0,primary.htime.findIndex(x=>x>=primary.time.slice(0,13)));
-  for(let i=hIdx;i<hIdx+12&&i<primary.htime.length;i++)
-   hours.push({time:primary.htime[i].slice(11,16),t:primary.ht?.[i],c:wcat(primary.hc?.[i]??3),p:primary.hp?.[i]});
+  for(let i=hIdx;i<hIdx+12&&i<primary.htime.length;i++){
+   const isoH=primary.htime[i];
+   const hMedP=med(O.map(o=>{
+    const idx2=o.htime?o.htime.indexOf(isoH):i;
+    return idx2>=0?o.hp?.[idx2]:null;
+   }));
+   hours.push({time:isoH.slice(11,16),t:primary.ht?.[i],c:wcat(primary.hc?.[i]??3),p:primary.hp?.[i]??hMedP});
+  }
  }
 
  let days=[];
