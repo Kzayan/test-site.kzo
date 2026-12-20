@@ -42,7 +42,6 @@ h1{font-size:28px;font-weight:700;letter-spacing:.2px}
 .btn-act:hover{background:rgba(255,255,255,.32)}
 .btn-act.wa{background:rgba(37,211,102,.85);border-color:rgba(255,255,255,.6)}
 .btn-act.wa:hover{background:rgba(37,211,102,1)}
-.btn-act.call{background:rgba(229,57,53,.9);border-color:rgba(255,255,255,.65);margin-top:10px;width:100%;justify-content:center}
 .card{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:18px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);animation:up .6s both}
 .card h2{font-size:12px;font-weight:700;letter-spacing:1.2px;margin-bottom:12px;opacity:.85;text-transform:uppercase}
 .hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
@@ -67,8 +66,6 @@ h1{font-size:28px;font-weight:700;letter-spacing:.2px}
 .aqi-mod{background:rgba(255,193,7,.9);color:#222}
 .aqi-poor{background:rgba(255,112,67,.9)}
 .aqi-bad{background:rgba(211,47,47,.95)}
-.road-card{border:1px solid rgba(255,213,79,.75);background:rgba(230,81,0,.35)}
-.road-card.ok-road{border-color:rgba(201,255,211,.5);background:rgba(46,125,50,.28)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;text-align:left;border-bottom:1px solid rgba(255,255,255,.2)}th{font-weight:600;opacity:.8}
 tr:last-child td{border:0}
 .ok{color:#c9ffd3}.bad{color:#ffd1d1}
@@ -162,10 +159,6 @@ kk:{
   cl_warm:"Футболка, жеңіл шалбар немесе көйлек киіңіз.",
   cl_hot:"Барынша жеңіл, ашық түсті киім, бас киім және күннен қорғайтын көзілдірік киіңіз.",
   cl_rain:"Қолшатыр немесе су өтпейтін күрте алуды ұмытпаңыз!",
-  roadT:"ЖОЛ ЖАБЫЛУЫ 24/7",
-  roadRisk:"Қауіпті ауа райына байланысты трассалар жабылуы мүмкін! Жолға шықпас бұрын тексеріңіз.",
-  roadOk:"Ауа райы жолға қолайлы. Қажет болса тәулік бойы 1403-ке хабарласуға болады.",
-  call1403:"📞 1403 — ҚазАвтоЖол (24/7)",
   wa:"WhatsApp",copy:"Көшіру",copied:"Көшірілді!",
   favAdd:"Таңдаулыға қосылды ⭐",favRem:"Таңдаулыдан алынды",
   cmp:"ДЕРЕККӨЗДЕР САЛЫСТЫРМАСЫ",src:"Көз",tp:"Темп.",na:"қолжетімсіз",fin:"Нақтыланған",
@@ -191,10 +184,6 @@ ru:{
   cl_warm:"Можно надеть футболку и лёгкие брюки или платье.",
   cl_hot:"Лёгкая светлая одежда, головной убор и солнцезащитные очки.",
   cl_rain:"Не забудьте зонт или дождевик!",
-  roadT:"ЗАКРЫТИЕ ДОРОГ 24/7",
-  roadRisk:"Из-за неблагоприятной погоды трассы могут быть закрыты! Уточните перед выездом.",
-  roadOk:"Погодные условия благоприятны. При необходимости звоните в 1403 круглосуточно.",
-  call1403:"📞 1403 — КазАвтоЖол (24/7)",
   wa:"WhatsApp",copy:"Копировать",copied:"Скопировано!",
   favAdd:"Добавлено в избранное ⭐",favRem:"Удалено из избранного",
   cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Уточнённый",
@@ -494,7 +483,6 @@ function render(){
  const uvi=uvInfo(uv);
  const aqi=S.aqi?aqiInfo(S.aqi.aqi):null;
  const adv=clothAdvice(f,mainCode);
- const roadRisk=(t<=-25||wind>=14||[45,67,85,95].includes(mainCode));
 
  const kd=fx(wcat(mainCode),base?base.day:1);
  document.body.className=base&&!base.day?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
@@ -544,12 +532,6 @@ function render(){
  </div></div>
 
  ${aqi?`<div class="card"><h2>${l.aqiT}</h2><div class="aqi-box"><div><b style="font-size:24px">${Math.round(S.aqi.aqi)}</b> <span style="opacity:.85;font-size:13px">PM2.5: ${N(S.aqi.pm25)} · PM10: ${N(S.aqi.pm10)}</span></div><span class="aqi-badge ${aqi[1]}">${aqi[0]}</span></div></div>`:""}
-
- <div class="card road-card ${roadRisk?"":"ok-road"}">
-  <h2>🚧 ${l.roadT}</h2>
-  <div style="font-size:14px;line-height:1.5">${roadRisk?l.roadRisk:l.roadOk}</div>
-  <a class="btn-act call" href="tel:1403">${l.call1403}</a>
- </div>
 
  <div class="card"><h2>${l.cmp}</h2>
   <table><tr><th>${l.src}</th><th>${l.tp}</th><th>${l.feels}</th><th>${l.wind}</th></tr>
