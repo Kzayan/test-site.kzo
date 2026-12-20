@@ -14,31 +14,65 @@ body.gray{background:linear-gradient(160deg,#46566c,#6b7e94 55%,#8c9ba8) fixed}
 body.night{background:linear-gradient(160deg,#0b1533,#22397a 65%,#3b5a8f) fixed}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main{max-width:560px;margin:0 auto;position:relative;z-index:1}
-.top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px}.top button{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-weight:600;font-size:14px;cursor:pointer}.top button.on{background:#fff;color:#2a6fc0}
-.bar{display:flex;gap:10px;margin-bottom:18px;position:sticky;top:8px;z-index:5}
+.top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.top button{padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.top button:hover{background:rgba(255,255,255,.28)}
+.top button.on{background:#fff;color:#2a6fc0}
+.top button.spin{animation:r .8s linear infinite}
+.bar{display:flex;gap:10px;margin-bottom:10px;position:sticky;top:8px;z-index:5}
 input,select{flex:1;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.35);font-size:16px;background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-width:0;outline:0;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 input:focus,select:focus{background:rgba(255,255,255,.32)}
 input::placeholder{color:#eaf4ff}select option{color:#000}
-.hero{text-align:center;padding:14px 0 6px;animation:up .6s both}
+.favs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.favs::-webkit-scrollbar{display:none}
+.fav-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px)}
+.fav-chip:hover{background:rgba(255,255,255,.32)}
+.fav-chip.act{background:rgba(255,255,255,.92);color:#2a6fc0}
+.hero{text-align:center;padding:10px 0 6px;animation:up .6s both}
+.hero-title{display:flex;align-items:center;justify-content:center;gap:10px}
 h1{font-size:28px;font-weight:700;letter-spacing:.2px}
-.big{font-size:104px;font-weight:200;line-height:1.05;margin:4px 0;text-shadow:0 4px 24px rgba(0,0,0,.15)}
+.star-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+.star-btn.on{background:#ffd54f;color:#222;border-color:#ffd54f}
+.big{font-size:100px;font-weight:200;line-height:1.05;margin:4px 0;text-shadow:0 4px 24px rgba(0,0,0,.15)}
 .sub{font-size:22px;font-weight:500}
 .small{opacity:.92;font-size:15px;line-height:1.6}
 .pill{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-size:15px}
+.share-row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn-act{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.btn-act:hover{background:rgba(255,255,255,.32)}
+.btn-act.wa{background:rgba(37,211,102,.85);border-color:rgba(255,255,255,.6)}
+.btn-act.wa:hover{background:rgba(37,211,102,1)}
+.btn-act.call{background:rgba(229,57,53,.9);border-color:rgba(255,255,255,.65);margin-top:10px;width:100%;justify-content:center}
 .card{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:18px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);animation:up .6s both}
-.card h2{font-size:12px;font-weight:700;letter-spacing:1.2px;margin-bottom:12px;opacity:.85}
+.card h2{font-size:12px;font-weight:700;letter-spacing:1.2px;margin-bottom:12px;opacity:.85;text-transform:uppercase}
 .hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .h{min-width:64px;text-align:center;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.12)}
 .h div:nth-child(2){font-size:26px;margin:4px 0}.h div:nth-child(3){font-weight:600}
+.days{display:flex;flex-direction:column;gap:6px}
+.day{display:grid;grid-template-columns:1.1fr 38px 54px 1fr;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14px}
+.day .ic{font-size:22px;text-align:center}
+.day .pp{font-size:12px;opacity:.9;text-align:center}
+.day .rng{display:flex;justify-content:flex-end;gap:10px;font-weight:600}
+.day .mn{opacity:.75}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid>div{background:rgba(255,255,255,.12);border-radius:16px;padding:12px;font-size:14px}
-.grid b{font-size:21px;font-weight:600;display:block;margin-top:4px}
+.grid b{font-size:19px;font-weight:600;display:block;margin-top:4px}
+.grid small{display:block;opacity:.85;font-size:12px;margin-top:2px}
+.advice{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.5}
+.advice .ai{font-size:32px;flex-shrink:0}
+.aqi-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.aqi-badge{padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px}
+.aqi-good{background:rgba(76,175,80,.85)}
+.aqi-fair{background:rgba(139,195,74,.85)}
+.aqi-mod{background:rgba(255,193,7,.9);color:#222}
+.aqi-poor{background:rgba(255,112,67,.9)}
+.aqi-bad{background:rgba(211,47,47,.95)}
+.road-card{border:1px solid rgba(255,213,79,.75);background:rgba(230,81,0,.35)}
+.road-card.ok-road{border-color:rgba(201,255,211,.5);background:rgba(46,125,50,.28)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;text-align:left;border-bottom:1px solid rgba(255,255,255,.2)}th{font-weight:600;opacity:.8}
 tr:last-child td{border:0}
 .ok{color:#c9ffd3}.bad{color:#ffd1d1}
 .row{display:flex;justify-content:space-between;gap:8px;padding-top:12px;font-size:14px;flex-wrap:wrap}
-a.kh{display:block;margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:600;text-align:center}
-a.kh:hover{background:rgba(255,255,255,.32)}
 .load{text-align:center;padding:60px 0}.sp{width:44px;height:44px;margin:0 auto 14px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:r 1s linear infinite}
 footer{text-align:center;margin:26px 0 6px;font-size:14px}
 footer a{color:#fff;font-weight:600;text-decoration:none;display:inline-block;margin-top:6px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.2)}
@@ -51,16 +85,14 @@ body.frost .card{border-color:rgba(230,245,255,.75);box-shadow:0 0 22px rgba(200
 #sn{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #ay{position:fixed;top:15%;left:0;z-index:3;pointer-events:none;font-size:42px;white-space:nowrap;display:none;align-items:flex-end;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
 #ay.go{display:flex;animation:fly 13s linear forwards}
-#ay .sl{position:relative;display:inline-block}
-#ay .sl i{position:absolute;left:6px;top:-24px;font-style:normal;font-size:34px}
-#ay .tr{font-size:22px;opacity:.85;margin-left:6px;animation:tw .8s ease-in-out infinite alternate}
 #ay .bob svg{width:clamp(230px,68vw,430px);height:auto}
 #ay .bob{display:flex;align-items:flex-end;animation:bob 1.3s ease-in-out infinite}
 @keyframes fly{from{transform:translateX(100vw)}to{transform:translateX(-480px)}}
 @keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
-@keyframes tw{to{opacity:.3;transform:scale(.8)}}
 .al{margin:0 0 12px;padding:14px 16px;border-radius:18px;background:rgba(198,40,40,.9);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.28);animation:up .5s both,glow 2s ease-in-out infinite}
 .al.md{background:rgba(222,118,28,.92)}.al b{display:block;font-size:16px;margin-bottom:4px}.al span{display:block;font-size:14px;line-height:1.5}.al small{display:block;opacity:.85;margin-top:6px;font-size:12px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:10}
+#toast.show{opacity:1}
 @keyframes glow{50%{box-shadow:0 0 26px rgba(255,90,90,.85)}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes r{to{transform:rotate(360deg)}}
@@ -95,18 +127,85 @@ body.frost .card{border-color:rgba(230,245,255,.75);box-shadow:0 0 22px rgba(200
 <path d="M326 70 L346 56" stroke="#a1887f" stroke-width="3" stroke-linecap="round"/><circle cx="347" cy="55" r="3.5" fill="#f2c14e"/>
 </svg></div></div>
 <main>
-<div class="top"><button id="bn" aria-label="Notifications">🔕</button><button id="bs" aria-label="Дыбыс / Звук">🔊</button><button id="bk">ҚАЗ</button><button id="br">РУС</button></div>
+<div class="top">
+  <button id="bref" title="Жаңарту / Обновить">🔄</button>
+  <button id="bn" aria-label="Notifications">🔕</button>
+  <button id="bs" aria-label="Дыбыс / Звук">🔊</button>
+  <button id="bk">ҚАЗ</button>
+  <button id="br">РУС</button>
+</div>
 <div class="bar"><input id="q" list="cl"><select id="sel"></select></div>
 <datalist id="cl"></datalist>
+<div id="favs" class="favs"></div>
 <div id="al"></div>
 <div id="out"></div>
 <footer><span id="mk"></span><br><a href="https://www.instagram.com/ayan_jenisuly" target="_blank" rel="noopener">📸 Instagram · @ayan_jenisuly</a></footer>
 </main>
+<div id="toast"></div>
 <script>
 // [қазақша, русский, lat, lon]
 const C=[["Астана","Астана",51.13,71.43],["Алматы","Алматы",43.24,76.89],["Шымкент","Шымкент",42.32,69.59],["Қарағанды","Караганда",49.8,73.1],["Ақтөбе","Актобе",50.28,57.21],["Тараз","Тараз",42.9,71.37],["Павлодар","Павлодар",52.29,76.97],["Өскемен","Усть-Каменогорск",49.95,82.61],["Семей","Семей",50.42,80.25],["Атырау","Атырау",47.11,51.92],["Қостанай","Костанай",53.21,63.63],["Қызылорда","Кызылорда",44.85,65.51],["Орал","Уральск",51.23,51.37],["Петропавл","Петропавловск",54.87,69.15],["Ақтау","Актау",43.65,51.15],["Теміртау","Темиртау",50.05,72.96],["Түркістан","Туркестан",43.3,68.25],["Көкшетау","Кокшетау",53.28,69.38],["Талдықорған","Талдыкорган",45.02,78.37],["Екібастұз","Экибастуз",51.73,75.32],["Рудный","Рудный",52.97,63.12],["Жезқазған","Жезказган",47.78,67.77],["Балқаш","Балхаш",46.84,74.98],["Қонаев","Конаев",43.87,77.07],["Кентау","Кентау",43.52,68.51],["Арқалық","Аркалык",50.25,66.91],["Лисаковск","Лисаковск",52.54,62.5],["Ақсу","Аксу",52.04,76.92],["Степногор","Степногорск",52.35,71.88],["Жаңаөзен","Жанаозен",43.34,52.86],["Сәтбаев","Сатпаев",47.9,67.53],["Риддер","Риддер",50.35,83.51],["Атбасар","Атбасар",51.8,68.35],["Шу","Шу",43.6,73.76],["Сарыағаш","Сарыагаш",41.45,69.17],["Жетісай","Жетысай",40.77,68.33],["Хромтау","Хромтау",50.25,58.44],["Шалқар","Шалкар",47.83,59.6],["Байқоңыр","Байконур",45.62,63.31],["Арал","Аральск",46.79,61.67],["Жаңатас","Жанатас",43.57,69.75],["Қаратау","Каратау",43.18,70.46],["Зайсан","Зайсан",47.47,84.88],["Аягөз","Аягоз",47.97,80.44],["Шардара","Шардара",41.25,67.97],["Ерейментау","Ерейментау",51.62,73.1],["Бурабай","Щучинск",52.93,70.2],["Қаскелең","Каскелен",43.2,76.62],["Талғар","Талгар",43.3,77.24],["Текелі","Текели",44.85,78.77],["Жаркент","Жаркент",44.16,79.98],["Сарқан","Саркан",45.41,79.92],["Құлсары","Кулсары",46.98,54.02],["Қандыағаш","Кандыагаш",49.47,57.42],["Бейнеу","Бейнеу",45.31,55.2],["Форт-Шевченко","Форт-Шевченко",44.51,50.26],["Үштөбе","Уштобе",45.25,77.98],["Мақтаарал","Мактаарал",41.43,68.8],["Ақкөл","Акколь",45.05,70.95]];
-const D={kk:{ph:"Қала іздеу (мысалы: Қызылорда)",load:"Деректер жиналуда…",feels:"Сезіледі",wn:" (жел әсерінен салқын)",hr:"САҒАТТЫҚ БОЛЖАМ",hum:"Ылғалдылық",wind:"Жел",ms:"м/с",pr:"Қысым",mm:"мм.с.б.",sun:"Күн шығуы / батуы",cmp:"ДЕРЕККӨЗДЕР САЛЫСТЫРМАСЫ",src:"Көз",tp:"Темп.",na:"қолжетімсіз",fin:"Нақтыланған",ns:"Көздер",ag:"Сәйкестік",hi:"Жоғары",mid:"Орташа",lo:"Төмен",nf:"Қала табылмады.",se:"Іздеу қатесі.",mk:"Сайтты жасаған:",nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in"]},
-ru:{ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",hr:"ПОЧАСОВОЙ ПРОГНОЗ",hum:"Влажность",wind:"Ветер",ms:"м/с",pr:"Давление",mm:"мм рт. ст.",sun:"Восход / закат",cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Уточнённый",ns:"Источники",ag:"Согласованность",hi:"Высокая",mid:"Средняя",lo:"Низкая",nf:"Город не найден.",se:"Ошибка поиска.",mk:"Сайт создал:",nd:"Данные не получены.",nh:"Откройте файл в своём браузере (Chrome, Safari). Проверьте интернет.",re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",s:["ICON (Германия)","GFS (США)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in"]}};
+
+const D={
+kk:{
+  ph:"Қала іздеу (мысалы: Қызылорда)",load:"Деректер жиналуда…",feels:"Сезіледі",wn:" (жел әсерінен салқын)",
+  hr:"САҒАТТЫҚ БОЛЖАМ",d7:"7 КҮНДІК БОЛЖАМ",today:"Бүгін",wd:["Жс","Дс","Сс","Ср","Бс","Жм","Сб"],
+  hum:"Ылғалдылық",wind:"Жел",ms:"м/с",wdir:"Жел бағыты",dirs:["С","СШ","Ш","ОШ","О","ОБ","Б","СБ"],
+  uv:"УК-индекс",uvL:["Төмен","Орташа","Жоғары","Өте жоғары","Қауіпті"],
+  vis:"Көріну",km:"км",pr:"Қысым",mm:"мм.с.б.",sun:"Күн шығуы / батуы",
+  aqiT:"АУА САПАСЫ (AQI)",aqiL:["Өте таза","Жақсы","Орташа","Нашар","Өте нашар"],
+  clothT:"КИІМ КЕҢЕСІ",
+  cl_fr:"Қалың пуховик, термокиім, қолғап, бас киім және шарф киіңіз.",
+  cl_cold:"Қысқы күрте, жылы аяқ киім, қолғап және бас киім киген жөн.",
+  cl_cool:"Жылы күрте немесе пальто, свитер киіңіз.",
+  cl_mild:"Жеңіл күрте, худи немесе ветровка жеткілікті.",
+  cl_warm:"Футболка, жеңіл шалбар немесе көйлек киіңіз.",
+  cl_hot:"Барынша жеңіл, ашық түсті киім, бас киім және күннен қорғайтын көзілдірік киіңіз.",
+  cl_rain:"Қолшатыр немесе су өтпейтін күрте алуды ұмытпаңыз!",
+  roadT:"ЖОЛ ЖАБЫЛУЫ 24/7",
+  roadRisk:"Қауіпті ауа райына байланысты трассалар жабылуы мүмкін! Жолға шықпас бұрын тексеріңіз.",
+  roadOk:"Ауа райы жолға қолайлы. Қажет болса тәулік бойы 1403-ке хабарласуға болады.",
+  call1403:"📞 1403 — ҚазАвтоЖол (24/7)",
+  wa:"WhatsApp",copy:"Көшіру",copied:"Көшірілді!",
+  favAdd:"Таңдаулыға қосылды ⭐",favRem:"Таңдаулыдан алынды",
+  cmp:"ДЕРЕККӨЗДЕР САЛЫСТЫРМАСЫ",src:"Көз",tp:"Темп.",na:"қолжетімсіз",fin:"Нақтыланған",
+  ns:"Көздер",ag:"Сәйкестік",hi:"Жоғары",mid:"Орташа",lo:"Төмен",
+  nf:"Қала табылмады.",se:"Іздеу қатесі.",mk:"Сайтты жасаған:",
+  nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",
+  re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",
+  eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",
+  s:["ICON (Германия)","GFS (АҚШ)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in"]
+},
+ru:{
+  ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
+  hr:"ПОЧАСОВОЙ ПРОГНОЗ",d7:"ПРОГНОЗ НА 7 ДНЕЙ",today:"Сегодня",wd:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],
+  hum:"Влажность",wind:"Ветер",ms:"м/с",wdir:"Направление",dirs:["С","СВ","В","ЮВ","Ю","ЮЗ","З","СЗ"],
+  uv:"УФ-индекс",uvL:["Низкий","Средний","Высокий","Очень высокий","Опасный"],
+  vis:"Видимость",km:"км",pr:"Давление",mm:"мм рт. ст.",sun:"Восход / закат",
+  aqiT:"КАЧЕСТВО ВОЗДУХА (AQI)",aqiL:["Отличное","Хорошее","Среднее","Плохое","Очень плохое"],
+  clothT:"ЧТО НАДЕТЬ",
+  cl_fr:"Наденьте тёплый пуховик, термобельё, шапку, шарф и варежки.",
+  cl_cold:"Рекомендуется зимняя куртка, тёплая обувь, шапка и перчатки.",
+  cl_cool:"Подойдёт тёплая куртка или пальто со свитером.",
+  cl_mild:"Достаточно лёгкой куртки, худи или ветровки.",
+  cl_warm:"Можно надеть футболку и лёгкие брюки или платье.",
+  cl_hot:"Лёгкая светлая одежда, головной убор и солнцезащитные очки.",
+  cl_rain:"Не забудьте зонт или дождевик!",
+  roadT:"ЗАКРЫТИЕ ДОРОГ 24/7",
+  roadRisk:"Из-за неблагоприятной погоды трассы могут быть закрыты! Уточните перед выездом.",
+  roadOk:"Погодные условия благоприятны. При необходимости звоните в 1403 круглосуточно.",
+  call1403:"📞 1403 — КазАвтоЖол (24/7)",
+  wa:"WhatsApp",copy:"Копировать",copied:"Скопировано!",
+  favAdd:"Добавлено в избранное ⭐",favRem:"Удалено из избранного",
+  cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Уточнённый",
+  ns:"Источники",ag:"Согласованность",hi:"Высокая",mid:"Средняя",lo:"Низкая",
+  nf:"Город не найден.",se:"Ошибка поиска.",mk:"Сайт создал:",
+  nd:"Данные не получены.",nh:"Откройте файл в своём браузері (Chrome, Safari). Проверьте интернет.",
+  re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",
+  eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",
+  s:["ICON (Германия)","GFS (США)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in"]
+}};
+
 const WMO={0:["Ясно","Ашық","☀️"],1:["Малооблачно","Негізінен ашық","🌤️"],2:["Переменная облачность","Ауыспалы бұлтты","⛅"],3:["Облачно","Бұлтты","☁️"],45:["Туман","Тұман","🌫️"],51:["Морось","Сіркіреген жаңбыр","🌦️"],61:["Дождь","Жаңбыр","🌧️"],67:["Ледяной дождь","Мұзды жаңбыр","🌧️"],71:["Снег","Қар","🌨️"],80:["Ливень","Нөсер","🌦️"],85:["Снегопад","Қарлы нөсер","❄️"],95:["Гроза","Найзағай","⛈️"]};
 const wcat=c=>c>=95?95:c>=85?85:c>=80?80:c>=71?71:c>=66?67:c>=61?61:c>=51?51:c>=45?45:c;
 const W=c=>WMO[wcat(c)]||WMO[3];
@@ -119,9 +218,74 @@ const g=(o,k,m)=>o[k]??o[k+"_"+m];
 const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
 const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
-let lang="kk",S=null;
+let lang="kk",S=null,favs=[];
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
+try{favs=JSON.parse(localStorage.getItem("favs"))||[]}catch(e){favs=[]}
 const L=()=>D[lang],ci=()=>lang=="ru"?1:0;
+
+function toast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2200);
+}
+function windDir(deg){
+  if(deg==null||isNaN(deg))return"—";
+  const i=Math.round(((deg%360)+360)%360/45)%8;
+  return `${L().dirs[i]} (${Math.round(deg)}°)`;
+}
+function uvInfo(v){
+  if(v==null||isNaN(v))return["—",""];
+  const lv=v<3?0:v<6?1:v<8?2:v<11?3:4;
+  return[v.toFixed(1),L().uvL[lv]];
+}
+function aqiInfo(v){
+  if(v==null||isNaN(v))return null;
+  if(v<=20)return[L().aqiL[0],"aqi-good"];
+  if(v<=40)return[L().aqiL[1],"aqi-fair"];
+  if(v<=60)return[L().aqiL[2],"aqi-mod"];
+  if(v<=80)return[L().aqiL[3],"aqi-poor"];
+  return[L().aqiL[4],"aqi-bad"];
+}
+function clothAdvice(temp,code){
+  const l=L();let txt,ic;
+  if(temp<=-15){txt=l.cl_fr;ic="🧥"}
+  else if(temp<=-2){txt=l.cl_cold;ic="🧣"}
+  else if(temp<=8){txt=l.cl_cool;ic="🧥"}
+  else if(temp<=17){txt=l.cl_mild;ic="🧶"}
+  else if(temp<=26){txt=l.cl_warm;ic="👕"}
+  else{txt=l.cl_hot;ic="🕶️"}
+  if([51,61,67,80,95].includes(wcat(code))){txt+=" "+l.cl_rain;ic="☂️"}
+  return{ic,txt};
+}
+function dayLabel(iso,i){
+  if(i===0)return L().today;
+  const d=new Date(iso+"T12:00:00");
+  return `${L().wd[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+
+// Таңдаулы қалалар
+const favKey=(item)=>item.idx!=null?"i"+item.idx:`c${item.lat.toFixed(2)},${item.lon.toFixed(2)}`;
+function isFav(item){return favs.some(f=>favKey(f)===favKey(item))}
+function toggleFav(){
+  if(!S)return;
+  const k=favKey(S);
+  if(isFav(S)){favs=favs.filter(f=>favKey(f)!==k);toast(L().favRem)}
+  else{favs.push({idx:S.idx,name:S.name,lat:S.lat,lon:S.lon});toast(L().favAdd)}
+  try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}
+  renderFavs();render();
+}
+function renderFavs(){
+  const el=document.getElementById("favs");
+  if(!favs.length){el.innerHTML="";return}
+  el.innerHTML=favs.map((f,i)=>{
+    const nm=f.idx!=null?C[f.idx][ci()]:f.name;
+    const act=S&&favKey(S)===favKey(f)?"act":"";
+    return `<button class="fav-chip ${act}" onclick="openFav(${i})">⭐ ${nm}</button>`;
+  }).join("");
+}
+window.openFav=(i)=>{
+  const f=favs[i];if(!f)return;
+  if(f.idx!=null)pick(f.idx);else load(f.name,f.lat,f.lon,null);
+};
 
 // Ауа райы анимациясы
 const cv=document.getElementById("fx"),cx=cv.getContext("2d");let FR=0;const SP=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),s:Math.random()}));let P=[],km="",raf=0,fl=0,cw=0,ch=0;
@@ -169,7 +333,6 @@ function alt(){
   if(v){const u=new SpeechSynthesisUtterance("Хо-хо-хо!");u.voice=v;u.lang="ru-RU";u.pitch=.1;u.rate=.6;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);return}}catch(e){}
  synth();
 }
-// Нағыз дыбыс: BigSoundBank.com (Joseph Sardin), CC0 — "Santa Claus, Oh Oh Oh"
 const HS=[2077,2074,2076,2078].map(n=>"https://bigsoundbank.com/UPLOAD/mp3/"+n+".mp3");
 function hoho(){
  let done=0;const fb=()=>{if(!done){done=1;alt()}};
@@ -205,8 +368,7 @@ const ny=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return(m==11&&n>=1
 const winter=()=>FR||km=="snow"||ny();
 setInterval(()=>{if(winter())santa()},24000);
 
-
-// ---- Жер сілкінісі туралы ескертулер ----
+// ---- Жер сілкінісі ----
 let A={quakes:[]};const seen=new Set();
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function quakes(){
@@ -242,12 +404,25 @@ addEventListener("hashchange",showAlerts);
 const bn=document.getElementById("bn");
 if("Notification" in window){bn.textContent=Notification.permission==="granted"?"🔔":"🔕";bn.onclick=()=>Notification.requestPermission().then(p=>bn.textContent=p==="granted"?"🔔":"🔕")}else bn.style.display="none";
 
+// ---- API ----
 async function om(lat,lon,m){
- const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,pressure_msl,is_day&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=2&models=${m}`);
+ const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day,uv_index,visibility&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=7&models=${m}`);
  if(!r.ok)throw 0;const d=await r.json();
- return{t:g(d.current,"temperature_2m",m),f:g(d.current,"apparent_temperature",m),h:g(d.current,"relative_humidity_2m",m),w:g(d.current,"wind_speed_10m",m),p:g(d.current,"pressure_msl",m),c:g(d.current,"weather_code",m),day:d.current.is_day,time:d.current.time,
+ return{
+  t:g(d.current,"temperature_2m",m),f:g(d.current,"apparent_temperature",m),
+  h:g(d.current,"relative_humidity_2m",m),w:g(d.current,"wind_speed_10m",m),
+  wd:g(d.current,"wind_direction_10m",m),p:g(d.current,"pressure_msl",m),
+  c:g(d.current,"weather_code",m),day:d.current.is_day,time:d.current.time,
+  uv:g(d.current,"uv_index",m),vis:g(d.current,"visibility",m),
   ht:g(d.hourly,"temperature_2m",m),hc:g(d.hourly,"weather_code",m),hp:g(d.hourly,"precipitation_probability",m),htime:d.hourly.time,
-  mx:g(d.daily,"temperature_2m_max",m)[0],mn:g(d.daily,"temperature_2m_min",m)[0],sr:d.daily.sunrise[0],ss:d.daily.sunset[0]};
+  dtime:d.daily.time,dc:g(d.daily,"weather_code",m),dmx:g(d.daily,"temperature_2m_max",m),dmn:g(d.daily,"temperature_2m_min",m),dp:g(d.daily,"precipitation_probability_max",m),
+  mx:g(d.daily,"temperature_2m_max",m)[0],mn:g(d.daily,"temperature_2m_min",m)[0],sr:d.daily.sunrise[0],ss:d.daily.sunset[0]
+ };
+}
+async function aqiFetch(lat,lon){
+ const r=await F(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5`);
+ if(!r.ok)throw 0;const d=await r.json();
+ return{aqi:d.current.european_aqi,pm10:d.current.pm10,pm25:d.current.pm2_5};
 }
 async function met(lat,lon){
  const r=await F(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`);
@@ -255,21 +430,36 @@ async function met(lat,lon){
  const s=(x.next_1_hours?.summary.symbol_code||"cloudy").split("_")[0];
  const c=s.includes("thunder")?95:s.includes("snow")?71:s.includes("sleet")?67:s.includes("rain")?61:s=="clearsky"?0:s=="fair"?1:s=="partlycloudy"?2:s=="fog"?45:3;
  const v=Math.pow(i.wind_speed*3.6,.16),wc=13.12+0.6215*i.air_temperature-11.37*v+0.3965*i.air_temperature*v;
- return{t:i.air_temperature,f:i.air_temperature<=10&&i.wind_speed>1.3?wc:i.air_temperature,h:i.relative_humidity,w:i.wind_speed,p:i.air_pressure_at_sea_level,c};
+ return{t:i.air_temperature,f:i.air_temperature<=10&&i.wind_speed>1.3?wc:i.air_temperature,h:i.relative_humidity,w:i.wind_speed,wd:i.wind_from_direction,p:i.air_pressure_at_sea_level,c};
 }
 async function wttr(lat,lon){
  const r=await F(`https://wttr.in/${lat},${lon}?format=j1`);if(!r.ok)throw 0;const d=(await r.json()).current_condition[0];
- return{t:+d.temp_C,f:+d.FeelsLikeC,h:+d.humidity,w:d.windspeedKmph/3.6,p:+d.pressure,c:null};
+ return{t:+d.temp_C,f:+d.FeelsLikeC,h:+d.humidity,w:d.windspeedKmph/3.6,wd:+d.winddirDegree,p:+d.pressure,c:null};
 }
+
+let shareText="";
+window.copyWeather=()=>{
+  if(!shareText)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(shareText).then(()=>toast(L().copied)).catch(()=>toast(L().copied));
+  else toast(L().copied);
+};
+
 async function load(name,lat,lon,idx){
+ const bref=document.getElementById("bref");bref.classList.add("spin");
  out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
  try{localStorage.setItem("city",JSON.stringify({idx,name,lat,lon}))}catch(e){}
- const jobs=[...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),met(lat,lon).then(v=>({i:3,v,nohour:1})),wttr(lat,lon).then(v=>({i:4,v,nohour:1}))];
- const all=await Promise.allSettled(jobs);
+ const jobs=[
+  ...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),
+  met(lat,lon).then(v=>({i:3,v,nohour:1})),
+  wttr(lat,lon).then(v=>({i:4,v,nohour:1}))
+ ];
+ const [all,aq]=await Promise.all([Promise.allSettled(jobs),aqiFetch(lat,lon).catch(()=>null)]);
  const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
- S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i]))};
- render();checkAlerts();
+ S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i])),aqi:aq};
+ bref.classList.remove("spin");
+ renderFavs();render();checkAlerts();
 }
+
 function render(){
  if(!S)return;const l=L();
  if(!S.res.length){out.innerHTML=`<div class="card"><b>${l.nd}</b><br><span class="small">${l.nh}</span></div>`;return}
@@ -277,35 +467,100 @@ function render(){
  try{
  const res=S.res,V=res.map(r=>r.v),O=res.filter(r=>!r.nohour).map(r=>r.v),base=O[0];
  const t=med(V.map(v=>v.t)),f=med(V.map(v=>v.f))??t,ts=V.map(v=>v.t),spread=Math.max(...ts)-Math.min(...ts);
- const codes=V.map(v=>v.c).filter(c=>c!=null).map(wcat),w=W(codes.length?mode(codes):3);
+ const codes=V.map(v=>v.c).filter(c=>c!=null).map(wcat),mainCode=codes.length?mode(codes):3,w=W(mainCode);
+
  let hours=[];
- if(base){const idx=Math.max(0,base.htime.findIndex(x=>x>=base.time.slice(0,13)));
-  for(let i=idx;i<idx+12&&i<base.htime.length;i++)hours.push({time:base.htime[i].slice(11,16),t:med(O.map(o=>o.ht?.[i])),c:mode(O.map(o=>wcat(o.hc?.[i]??3))),p:med(O.map(o=>o.hp?.[i]))})}
- const mx=med(O.map(o=>o.mx)),mn=med(O.map(o=>o.mn)),wind=med(V.map(v=>v.w)),pr=med(V.map(v=>v.p));
- const kd=fx(wcat(codes.length?mode(codes):3),base?base.day:1);document.body.className=base&&!base.day?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
+ if(base){
+  const idx=Math.max(0,base.htime.findIndex(x=>x>=base.time.slice(0,13)));
+  for(let i=idx;i<idx+12&&i<base.htime.length;i++)
+   hours.push({time:base.htime[i].slice(11,16),t:med(O.map(o=>o.ht?.[i])),c:mode(O.map(o=>wcat(o.hc?.[i]??3))),p:med(O.map(o=>o.hp?.[i]))});
+ }
+
+ let days=[];
+ if(base&&base.dtime){
+  for(let i=0;i<Math.min(7,base.dtime.length);i++){
+   days.push({
+    dt:dayLabel(base.dtime[i],i),
+    c:mode(O.map(o=>wcat(o.dc?.[i]??3))),
+    mx:med(O.map(o=>o.dmx?.[i])),
+    mn:med(O.map(o=>o.dmn?.[i])),
+    p:med(O.map(o=>o.dp?.[i]))
+   });
+  }
+ }
+
+ const mx=med(O.map(o=>o.mx)),mn=med(O.map(o=>o.mn)),wind=med(V.map(v=>v.w)),wdeg=med(V.map(v=>v.wd)),pr=med(V.map(v=>v.p));
+ const uv=med(O.map(o=>o.uv)),visM=med(O.map(o=>o.vis)),visKm=visM!=null?(visM/1000).toFixed(1):null;
+ const uvi=uvInfo(uv);
+ const aqi=S.aqi?aqiInfo(S.aqi.aqi):null;
+ const adv=clothAdvice(f,mainCode);
+ const roadRisk=(t<=-25||wind>=14||[45,67,85,95].includes(mainCode));
+
+ const kd=fx(wcat(mainCode),base?base.day:1);
+ document.body.className=base&&!base.day?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
  const cold=Math.min(t,f),lv=cold<=-35?2:cold<=-25?1:0;FR=cold<=-10?1:0;
  if(FR)document.body.classList.add("frost");
  setTimeout(()=>{if(winter())santa()},1500);
  const fp=FR?`<div class="pill fr">🥶 ${l.fr[FR&&cold<=-25?lv:0]} · ${T(cold)}<small>${l.ft}${cold<=-35?". "+l.fx:""}</small></div>`:"";
  const conf=spread<=1.5?[l.hi,"ok"]:spread<=3?[l.mid,""]:[l.lo,"bad"];
- out.innerHTML=`<div class="hero"><h1>📍 ${name}</h1>
- <div class="big">${T(t)}</div>
- <div class="sub">${w[2]} ${w[lang=="ru"?0:1]}</div>
- <div class="small">${mx!=null?`↑${T(mx)} / ↓${T(mn)}<br>`:""}${l.feels}: ${T(f)}${t-f>=3?l.wn:""}</div>${fp}</div>
+ const favOn=isFav(S);
+
+ shareText=`📍 ${name}\n${w[2]} ${T(t)} (${l.feels}: ${T(f)}) — ${w[lang=="ru"?0:1]}\n↑${T(mx)} / ↓${T(mn)} | 💨 ${N(wind)} ${l.ms} ${windDir(wdeg)}\n💧 ${R(med(V.map(v=>v.h)))}% | ☀️ УК: ${uvi[0]}`+(S.aqi?` | 🌿 AQI: ${Math.round(S.aqi.aqi)}`:"")+`\n${adv.ic} ${adv.txt}\n— ҚазАуаРайы`;
+ const waUrl="https://wa.me/?text="+encodeURIComponent(shareText);
+
+ out.innerHTML=`
+ <div class="hero">
+  <div class="hero-title">
+    <h1>📍 ${name}</h1>
+    <button class="star-btn ${favOn?"on":""}" onclick="toggleFav()" title="Таңдаулы / Избранное">${favOn?"★":"☆"}</button>
+  </div>
+  <div class="big">${T(t)}</div>
+  <div class="sub">${w[2]} ${w[lang=="ru"?0:1]}</div>
+  <div class="small">${mx!=null?`↑${T(mx)} / ↓${T(mn)}<br>`:""}${l.feels}: ${T(f)}${t-f>=3?l.wn:""}</div>
+  ${fp}
+  <div class="share-row">
+    <a class="btn-act wa" href="${waUrl}" target="_blank" rel="noopener">📤 ${l.wa}</a>
+    <button class="btn-act" onclick="copyWeather()">📋 ${l.copy}</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>${l.clothT}</h2>
+  <div class="advice"><span class="ai">${adv.ic}</span><span>${adv.txt}</span></div>
+ </div>
+
  ${hours.length?`<div class="card"><h2>${l.hr}</h2><div class="hours">${hours.map(h=>`<div class="h"><div>${h.time}</div><div>${W(h.c)[2]}</div><div>${T(h.t)}</div><div class="small">☔${R(h.p)}%</div></div>`).join("")}</div></div>`:""}
+
+ ${days.length?`<div class="card"><h2>${l.d7}</h2><div class="days">${days.map(d=>`<div class="day"><div>${d.dt}</div><div class="ic">${W(d.c)[2]}</div><div class="pp">${d.p!=null?`☔${R(d.p)}%`:""}</div><div class="rng"><span>${T(d.mx)}</span><span class="mn">${T(d.mn)}</span></div></div>`).join("")}</div></div>`:""}
+
  <div class="card"><div class="grid">
   <div>💧 ${l.hum}<b>${R(med(V.map(v=>v.h)))}%</b></div>
   <div>💨 ${l.wind}<b>${N(wind)} ${l.ms}</b></div>
-  <div>🧭 ${l.pr}<b>${pr==null?"—":R(pr*0.750062)} ${l.mm}</b></div>
-  <div>🌅 ${l.sun}<b>${base?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div></div></div>
+  <div>🧭 ${l.wdir}<b>${windDir(wdeg)}</b></div>
+  <div>☀️ ${l.uv}<b>${uvi[0]}</b><small>${uvi[1]}</small></div>
+  <div>👀 ${l.vis}<b>${visKm!=null?visKm+" "+l.km:"—"}</b></div>
+  <div>🌡️ ${l.pr}<b>${pr==null?"—":R(pr*0.750062)} ${l.mm}</b></div>
+  <div style="grid-column:span 2">🌅 ${l.sun}<b>${base?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div>
+ </div></div>
+
+ ${aqi?`<div class="card"><h2>${l.aqiT}</h2><div class="aqi-box"><div><b style="font-size:24px">${Math.round(S.aqi.aqi)}</b> <span style="opacity:.85;font-size:13px">PM2.5: ${N(S.aqi.pm25)} · PM10: ${N(S.aqi.pm10)}</span></div><span class="aqi-badge ${aqi[1]}">${aqi[0]}</span></div></div>`:""}
+
+ <div class="card road-card ${roadRisk?"":"ok-road"}">
+  <h2>🚧 ${l.roadT}</h2>
+  <div style="font-size:14px;line-height:1.5">${roadRisk?l.roadRisk:l.roadOk}</div>
+  <a class="btn-act call" href="tel:1403">${l.call1403}</a>
+ </div>
+
  <div class="card"><h2>${l.cmp}</h2>
- <table><tr><th>${l.src}</th><th>${l.tp}</th><th>${l.feels}</th><th>${l.wind}</th></tr>
- ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
- ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
- <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
- <div class="row"><span>${l.ns}: ${res.length}/5</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div></div>`;
+  <table><tr><th>${l.src}</th><th>${l.tp}</th><th>${l.feels}</th><th>${l.wind}</th></tr>
+  ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
+  ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
+  <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
+  <div class="row"><span>${l.ns}: ${res.length}/5</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
+ </div>`;
  }catch(e){out.innerHTML=`<div class="card">${l.re}${e.message}</div>`}
 }
+
 function ui(){
  const l=L();document.documentElement.lang=lang;document.title="ҚазАуаРайы — "+l.t;
  q.placeholder=l.ph;document.getElementById("mk").textContent=l.mk;
@@ -314,10 +569,12 @@ function ui(){
  sel.innerHTML="";document.getElementById("cl").innerHTML="";
  order.forEach(i=>{sel.add(new Option(C[i][ci()],i));document.getElementById("cl").appendChild(new Option(C[i][ci()]))});
  if(S&&S.idx!=null)sel.value=S.idx;
+ renderFavs();
 }
 const bk=document.getElementById("bk"),br=document.getElementById("br");
 function setLang(x){lang=x;try{localStorage.setItem("lang",x)}catch(e){}ui();render();showAlerts()}
 bk.onclick=()=>setLang("kk");br.onclick=()=>setLang("ru");
+document.getElementById("bref").onclick=()=>{if(S)load(S.name,S.lat,S.lon,S.idx)};
 function pick(i){sel.value=i;load(C[i][ci()],C[i][2],C[i][3],i)}
 sel.onchange=()=>pick(+sel.value);
 q.onchange=async()=>{
