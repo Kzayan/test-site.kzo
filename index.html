@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -12,6 +13,13 @@ body.cold{background:linear-gradient(160deg,#27579e,#4f93c8 55%,#7fb7c9) fixed}
 body.hot{background:linear-gradient(160deg,#e2792f,#f0a94f 55%,#e6d27a) fixed}
 body.gray{background:linear-gradient(160deg,#46566c,#6b7e94 55%,#8c9ba8) fixed}
 body.night{background:linear-gradient(160deg,#0b1533,#22397a 65%,#3b5a8f) fixed}
+html.dark{background:#0b1220}
+body.dark{background:linear-gradient(160deg,#090d16,#111827 55%,#1e293b) fixed !important;color:#f1f5f9}
+body.dark .card{background:rgba(15,23,42,.55);border-color:rgba(255,255,255,.14)}
+body.dark input,body.dark select{background:rgba(15,23,42,.55);border-color:rgba(255,255,255,.18)}
+body.dark .top button{background:rgba(15,23,42,.45);border-color:rgba(255,255,255,.22)}
+body.dark .top button.on{background:#fff;color:#0f172a}
+body.dark .h,body.dark .day,body.dark .grid>div{background:rgba(255,255,255,.06)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main{max-width:560px;margin:0 auto;position:relative;z-index:1}
 .top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px;flex-wrap:wrap}
@@ -126,6 +134,7 @@ body.frost .card{border-color:rgba(230,245,255,.75);box-shadow:0 0 22px rgba(200
 <main>
 <div class="top">
   <button id="bref" title="Жаңарту / Обновить">🔄</button>
+  <button id="bt" title="Қараңғы / Жарық">🌙</button>
   <button id="bn" aria-label="Notifications">🔕</button>
   <button id="bs" aria-label="Дыбыс / Звук">🔊</button>
   <button id="bk">ҚАЗ</button>
@@ -207,10 +216,20 @@ const g=(o,k,m)=>o[k]??o[k+"_"+m];
 const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
 const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
-let lang="kk",S=null,favs=[];
+let lang="kk",S=null,favs=[],dark=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
 try{favs=JSON.parse(localStorage.getItem("favs"))||[]}catch(e){favs=[]}
+try{dark=localStorage.getItem("dark")==="1"?1:0}catch(e){}
 const L=()=>D[lang],ci=()=>lang=="ru"?1:0;
+
+const bt=document.getElementById("bt");
+function applyTheme(){
+  document.documentElement.classList.toggle("dark",!!dark);
+  document.body.classList.toggle("dark",!!dark);
+  bt.textContent=dark?"☀️":"🌙";
+}
+bt.onclick=()=>{dark=dark?0:1;try{localStorage.setItem("dark",dark)}catch(e){}applyTheme()};
+applyTheme();
 
 function toast(msg){
   const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
@@ -486,6 +505,7 @@ function render(){
 
  const kd=fx(wcat(mainCode),base?base.day:1);
  document.body.className=base&&!base.day?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
+ if(dark)document.body.classList.add("dark");
  const cold=Math.min(t,f),lv=cold<=-35?2:cold<=-25?1:0;FR=cold<=-10?1:0;
  if(FR)document.body.classList.add("frost");
  setTimeout(()=>{if(winter())santa()},1500);
