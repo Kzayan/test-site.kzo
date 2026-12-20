@@ -79,7 +79,7 @@ tr:last-child td{border:0}
 .row{display:flex;justify-content:space-between;gap:8px;padding-top:12px;font-size:14px;flex-wrap:wrap}
 .load{text-align:center;padding:60px 0}.sp{width:44px;height:44px;margin:0 auto 14px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:r 1s linear infinite}
 footer{text-align:center;margin:26px 0 6px;font-size:14px}
-footer a{color:#fff;font-weight:600;text-decoration:none;display:inline-block;margin-top:6px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.2)}
+footer a{color:#fff;font-weight:600;text-decoration:none;display:inline-block;margin:6px 4px 0;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.2)}
 footer a:hover{background:rgba(255,255,255,.32)}
 body.frost::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 80px 24px rgba(225,242,255,.5);background:radial-gradient(ellipse at center,transparent 58%,rgba(200,230,255,.3))}
 body.frost .card{border-color:rgba(230,245,255,.75);box-shadow:0 0 22px rgba(200,230,255,.4),0 10px 30px rgba(0,0,0,.1)}
@@ -144,16 +144,19 @@ body.frost .card{border-color:rgba(230,245,255,.75);box-shadow:0 0 22px rgba(200
 <div id="favs" class="favs"></div>
 <div id="al"></div>
 <div id="out"></div>
-<footer><span id="mk"></span><br><a href="https://www.instagram.com/ayan_jenisuly" target="_blank" rel="noopener">📸 Instagram · @ayan_jenisuly</a></footer>
+<footer>
+  <span id="mk"></span><br>
+  <a href="https://www.weather.gov/" target="_blank" rel="noopener">🇺🇸 NOAA · Weather.gov</a>
+  <a href="https://www.instagram.com/ayan_jenisuly" target="_blank" rel="noopener">📸 Instagram · @ayan_jenisuly</a>
+</footer>
 </main>
 <div id="toast"></div>
 <script>
-// [қазақша, русский, lat, lon]
 const C=[["Астана","Астана",51.13,71.43],["Алматы","Алматы",43.24,76.89],["Шымкент","Шымкент",42.32,69.59],["Қарағанды","Караганда",49.8,73.1],["Ақтөбе","Актобе",50.28,57.21],["Тараз","Тараз",42.9,71.37],["Павлодар","Павлодар",52.29,76.97],["Өскемен","Усть-Каменогорск",49.95,82.61],["Семей","Семей",50.42,80.25],["Атырау","Атырау",47.11,51.92],["Қостанай","Костанай",53.21,63.63],["Қызылорда","Кызылорда",44.85,65.51],["Орал","Уральск",51.23,51.37],["Петропавл","Петропавловск",54.87,69.15],["Ақтау","Актау",43.65,51.15],["Теміртау","Темиртау",50.05,72.96],["Түркістан","Туркестан",43.3,68.25],["Көкшетау","Кокшетау",53.28,69.38],["Талдықорған","Талдыкорган",45.02,78.37],["Екібастұз","Экибастуз",51.73,75.32],["Рудный","Рудный",52.97,63.12],["Жезқазған","Жезказган",47.78,67.77],["Балқаш","Балхаш",46.84,74.98],["Қонаев","Конаев",43.87,77.07],["Кентау","Кентау",43.52,68.51],["Арқалық","Аркалык",50.25,66.91],["Лисаковск","Лисаковск",52.54,62.5],["Ақсу","Аксу",52.04,76.92],["Степногор","Степногорск",52.35,71.88],["Жаңаөзен","Жанаозен",43.34,52.86],["Сәтбаев","Сатпаев",47.9,67.53],["Риддер","Риддер",50.35,83.51],["Атбасар","Атбасар",51.8,68.35],["Шу","Шу",43.6,73.76],["Сарыағаш","Сарыагаш",41.45,69.17],["Жетісай","Жетысай",40.77,68.33],["Хромтау","Хромтау",50.25,58.44],["Шалқар","Шалкар",47.83,59.6],["Байқоңыр","Байконур",45.62,63.31],["Арал","Аральск",46.79,61.67],["Жаңатас","Жанатас",43.57,69.75],["Қаратау","Каратау",43.18,70.46],["Зайсан","Зайсан",47.47,84.88],["Аягөз","Аягоз",47.97,80.44],["Шардара","Шардара",41.25,67.97],["Ерейментау","Ерейментау",51.62,73.1],["Бурабай","Щучинск",52.93,70.2],["Қаскелең","Каскелен",43.2,76.62],["Талғар","Талгар",43.3,77.24],["Текелі","Текели",44.85,78.77],["Жаркент","Жаркент",44.16,79.98],["Сарқан","Саркан",45.41,79.92],["Құлсары","Кулсары",46.98,54.02],["Қандыағаш","Кандыагаш",49.47,57.42],["Бейнеу","Бейнеу",45.31,55.2],["Форт-Шевченко","Форт-Шевченко",44.51,50.26],["Үштөбе","Уштобе",45.25,77.98],["Мақтаарал","Мактаарал",41.43,68.8],["Ақкөл","Акколь",45.05,70.95]];
 
 const D={
 kk:{
-  ph:"Қала іздеу (мысалы: Қызылорда)",load:"Деректер жиналуда…",feels:"Сезіледі",wn:" (жел әсерінен салқын)",
+  ph:"Қала іздеу (мысалы: Қызылорда)",load:"NOAA GFS деректері жиналуда…",feels:"Сезіледі",wn:" (жел әсерінен салқын)",
   hr:"САҒАТТЫҚ БОЛЖАМ",d7:"7 КҮНДІК БОЛЖАМ",today:"Бүгін",wd:["Жс","Дс","Сс","Ср","Бс","Жм","Сб"],
   hum:"Ылғалдылық",wind:"Жел",ms:"м/с",wdir:"Жел бағыты",dirs:["С","СШ","Ш","ОШ","О","ОБ","Б","СБ"],
   uv:"УК-индекс",uvL:["Төмен","Орташа","Жоғары","Өте жоғары","Қауіпті"],
@@ -169,16 +172,16 @@ kk:{
   cl_rain:"Қолшатыр немесе су өтпейтін күрте алуды ұмытпаңыз!",
   wa:"WhatsApp",copy:"Көшіру",copied:"Көшірілді!",
   favAdd:"Таңдаулыға қосылды ⭐",favRem:"Таңдаулыдан алынды",
-  cmp:"ДЕРЕККӨЗДЕР САЛЫСТЫРМАСЫ",src:"Көз",tp:"Темп.",na:"қолжетімсіз",fin:"Медиана",
+  cmp:"ДЕРЕККӨЗДЕР САЛЫСТЫРМАСЫ",src:"Көз",tp:"Темп.",na:"қолжетімсіз",fin:"Басты (NOAA GFS)",
   ns:"Көздер",ag:"Сәйкестік",hi:"Жоғары",mid:"Орташа",lo:"Төмен",
   nf:"Қала табылмады.",se:"Іздеу қатесі.",mk:"Сайтты жасаған:",
   nd:"Деректер алынбады.",nh:"Файлды өз браузеріңізде (Chrome, Safari) ашыңыз. Интернетті тексеріңіз.",
   re:"Көрсету қатесі: ",fr:["Аяз","Қатты аяз","Аса қатты аяз!"],ft:"Жылы киініңіз, ашық теріні қорғаңыз",fx:"Сыртқа шығуды шектеңіз",
-  eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы",
-  s:["Үздік үлгі (Best Match)","ICON (Германия)","ECMWF (Еуропа)","GFS (АҚШ)","GEM (Канада)","JMA (Жапония)"]
+  eq:"Жер сілкінісі",eqd:"{n} қаласынан {d} км қашықтықта",t:"Қазақстан ауа райы (NOAA GFS)",
+  s:["NOAA GFS (АҚШ — басты)","ICON (Германия)","ECMWF (Еуропа)","MET Norway (Норвегия)","wttr.in"]
 },
 ru:{
-  ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
+  ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных NOAA GFS…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
   hr:"ПОЧАСОВОЙ ПРОГНОЗ",d7:"ПРОГНОЗ НА 7 ДНЕЙ",today:"Сегодня",wd:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],
   hum:"Влажность",wind:"Ветер",ms:"м/с",wdir:"Направление",dirs:["С","СВ","В","ЮВ","Ю","ЮЗ","З","СЗ"],
   uv:"УФ-индекс",uvL:["Низкий","Средний","Высокий","Очень высокий","Опасный"],
@@ -194,13 +197,13 @@ ru:{
   cl_rain:"Не забудьте зонт или дождевик!",
   wa:"WhatsApp",copy:"Копировать",copied:"Скопировано!",
   favAdd:"Добавлено в избранное ⭐",favRem:"Удалено из избранного",
-  cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Медиана",
+  cmp:"СРАВНЕНИЕ ИСТОЧНИКОВ",src:"Источник",tp:"Темп.",na:"недоступен",fin:"Основной (NOAA GFS)",
   ns:"Источники",ag:"Согласованность",hi:"Высокая",mid:"Средняя",lo:"Низкая",
   nf:"Город не найден.",se:"Ошибка поиска.",mk:"Сайт создал:",
   nd:"Данные не получены.",nh:"Откройте файл в своём браузере (Chrome, Safari). Проверьте интернет.",
   re:"Ошибка отображения: ",fr:["Мороз","Сильный мороз","Очень сильный мороз!"],ft:"Одевайтесь теплее, защищайте открытую кожу",fx:"Ограничьте время на улице",
-  eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане",
-  s:["Лучшая модель (Best Match)","ICON (Германия)","ECMWF (Европа)","GFS (США)","GEM (Канада)","JMA (Япония)"]
+  eq:"Землетрясение",eqd:"{d} км от города {n}",t:"Погода в Казахстане (NOAA GFS)",
+  s:["NOAA GFS (США — основной)","ICON (Германия)","ECMWF (Европа)","MET Norway (Норвегия)","wttr.in"]
 }};
 
 const WMO={0:["Ясно","Ашық","☀️"],1:["Малооблачно","Негізінен ашық","🌤️"],2:["Переменная облачность","Ауыспалы бұлтты","⛅"],3:["Облачно","Бұлтты","☁️"],45:["Туман","Тұман","🌫️"],51:["Морось","Сіркіреген жаңбыр","🌦️"],61:["Дождь","Жаңбыр","🌧️"],67:["Ледяной дождь","Мұзды жаңбыр","🌧️"],71:["Снег","Қар","🌨️"],80:["Ливень","Нөсер","🌦️"],85:["Снегопад","Қарлы нөсер","❄️"],95:["Гроза","Найзағай","⛈️"]};
@@ -213,7 +216,7 @@ const T=x=>x==null||isNaN(x)?"—":(Math.round(x)>0?"+":"")+Math.round(x)+"°";
 const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
 const g=(o,k,m)=>o[k]??o[k+"_"+m];
 const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
-const MODELS=["best_match","icon_seamless","ecmwf_ifs025","gfs_seamless","gem_seamless","jma_seamless"];
+const OM=["gfs_seamless","icon_seamless","ecmwf_ifs025"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
 let lang="kk",S=null,favs=[],dark=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
@@ -269,7 +272,6 @@ function dayLabel(iso,i){
   return `${L().wd[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`;
 }
 
-// Таңдаулы қалалар
 const favKey=(item)=>item.idx!=null?"i"+item.idx:`c${item.lat.toFixed(2)},${item.lon.toFixed(2)}`;
 function isFav(item){return favs.some(f=>favKey(f)===favKey(item))}
 function toggleFav(){
@@ -294,7 +296,6 @@ window.openFav=(i)=>{
   if(f.idx!=null)pick(f.idx);else load(f.name,f.lat,f.lon,null);
 };
 
-// Ауа райы анимациясы
 const cv=document.getElementById("fx"),cx=cv.getContext("2d");let FR=0;const SP=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),s:Math.random()}));let P=[],km="",raf=0,fl=0,cw=0,ch=0;
 function rs(){cw=cv.width=innerWidth;ch=cv.height=innerHeight}addEventListener("resize",rs);rs();
 function fx(c,day){
@@ -316,7 +317,7 @@ function fx(c,day){
   else if(k=="fog"){P.forEach((p,i)=>{p.x+=.3+p.s*.3;if(p.x>cw+250)p.x=-250;blob(p.x,ch*(.15+i*.18),260+p.s*100,.16)})}
   else if(k=="stars"){P.forEach(p=>{cx.fillStyle=`rgba(255,255,255,${.35+.65*Math.abs(Math.sin(t*1.5+p.s*10))})`;cx.beginPath();cx.arc(p.x,p.y*.8,.6+p.r*1.4,0,7);cx.fill()})}
   else if(k=="sun"){const a=.5+.08*Math.sin(t);blob(cw*.82,90,260,a);blob(cw*.82,90,120,.7)}
-  if(FR)SP.forEach(p=>{const a=Math.sin(t*2+p.s*20);if(a<.05)return;const x=p.x*cw,y=p.y*ch,r=3+a*7;cx.strokeStyle=`rgba(230,245,255,${a})`;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x-r,y);cx.lineTo(x+r,y);cx.moveTo(x,y-r);cx.lineTo(x,y+r);cx.moveTo(x-r*.6,y-r*.6);cx.lineTo(x+r*.6,y+r*.6);cx.moveTo(x+r*.6,y-r*.6);cx.lineTo(x-r*.6,y+r*.6);cx.stroke()});
+  if(FR)SP.forEach(p=>{const a=Math.sin(t*2+p.s*20);if(a<.05)return;const x=p.x*cw,y=p.y*ch,r=3+a*7;cx.strokeStyle=`rgba(230,245,255,${a})`;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x-r,y);cx.lineTo(x+r,y);cx.moveTo(x,y-r);cx.lineTo(x,y+r);cx.moveTo(x-r*.6,y-r*.6);cx.lineTo(x+r*.6,y+r*.6);cx.moveTo(x-r*.6,y+r*.6);cx.lineTo(x+r*.6,y-r*.6);cx.stroke()});
   raf=requestAnimationFrame(loop)})();
  return k;
 }
@@ -375,7 +376,6 @@ const ny=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return(m==11&&n>=1
 const winter=()=>FR||km=="snow"||ny();
 setInterval(()=>{if(winter())santa()},24000);
 
-// ---- Жер сілкінісі ----
 let A={quakes:[]};const seen=new Set();
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function quakes(){
@@ -411,7 +411,6 @@ addEventListener("hashchange",showAlerts);
 const bn=document.getElementById("bn");
 if("Notification" in window){bn.textContent=Notification.permission==="granted"?"🔔":"🔕";bn.onclick=()=>Notification.requestPermission().then(p=>bn.textContent=p==="granted"?"🔔":"🔕")}else bn.style.display="none";
 
-// ---- API ----
 async function om(lat,lon,m){
  const r=await F(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day,uv_index,visibility&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&wind_speed_unit=ms&timezone=auto&forecast_days=7&models=${m}`);
  if(!r.ok)throw 0;const d=await r.json();
@@ -423,13 +422,36 @@ async function om(lat,lon,m){
   uv:g(d.current,"uv_index",m),vis:g(d.current,"visibility",m),
   ht:g(d.hourly,"temperature_2m",m),hc:g(d.hourly,"weather_code",m),hp:g(d.hourly,"precipitation_probability",m),htime:d.hourly.time,
   dtime:d.daily.time,dc:g(d.daily,"weather_code",m),dmx:g(d.daily,"temperature_2m_max",m),dmn:g(d.daily,"temperature_2m_min",m),dp:g(d.daily,"precipitation_probability_max",m),
-  mx:g(d.daily,"temperature_2m_max",m)?.[0],mn:g(d.daily,"temperature_2m_min",m)?.[0],sr:d.daily.sunrise?.[0],ss:d.daily.sunset?.[0]
+  mx:g(d.daily,"temperature_2m_max",m)[0],mn:g(d.daily,"temperature_2m_min",m)[0],sr:d.daily.sunrise[0],ss:d.daily.sunset[0]
  };
 }
 async function aqiFetch(lat,lon){
  const r=await F(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5`);
  if(!r.ok)throw 0;const d=await r.json();
  return{aqi:d.current.european_aqi,pm10:d.current.pm10,pm25:d.current.pm2_5};
+}
+async function met(lat,lon){
+ const r=await F(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`);
+ if(!r.ok)throw 0;const d=await r.json();const x=d.properties.timeseries[0].data,i=x.instant.details;
+ const s=(x.next_1_hours?.summary.symbol_code||"cloudy").split("_")[0];
+ const c=s.includes("thunder")?95:s.includes("snow")?71:s.includes("sleet")?67:s.includes("rain")?61:s=="clearsky"?0:s=="fair"?1:s=="partlycloudy"?2:s=="fog"?45:3;
+ const v=Math.pow(i.wind_speed*3.6,.16),wc=13.12+0.6215*i.air_temperature-11.37*v+0.3965*i.air_temperature*v;
+ return{t:i.air_temperature,f:i.air_temperature<=10&&i.wind_speed>1.3?wc:i.air_temperature,h:i.relative_humidity,w:i.wind_speed,wd:i.wind_from_direction,p:i.air_pressure_at_sea_level,c};
+}
+async function wttr(lat,lon){
+ const r=await F(`https://wttr.in/${lat},${lon}?format=j1`);if(!r.ok)throw 0;const d=(await r.json()).current_condition[0];
+ return{t:+d.temp_C,f:+d.FeelsLikeC,h:+d.humidity,w:d.windspeedKmph/3.6,wd:+d.winddirDegree,p:+d.pressure,c:null};
+}
+async function noaaNws(lat,lon){
+ const pt=await F(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`);
+ if(!pt.ok)throw 0;const pd=await pt.json();
+ const obs=await F(pd.properties.observationStations);
+ if(!obs.ok)throw 0;const od=await obs.json();
+ const st=od.features?.[0]?.id;if(!st)throw 0;
+ const lr=await F(`${st}/observations/latest`);
+ if(!lr.ok)throw 0;const p=(await lr.json()).properties;
+ const c=p.temperature?.value;if(c==null)throw 0;
+ return{t:c,f:p.windChill?.value??p.heatIndex?.value??c,h:p.relativeHumidity?.value??null,w:p.windSpeed?.value!=null?p.windSpeed.value/3.6:null,wd:p.windDirection?.value??null,p:p.barometricPressure?.value!=null?p.barometricPressure.value/100:null,c:3};
 }
 
 let shareText="";
@@ -443,10 +465,15 @@ async function load(name,lat,lon,idx){
  const bref=document.getElementById("bref");bref.classList.add("spin");
  out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
  try{localStorage.setItem("city",JSON.stringify({idx,name,lat,lon}))}catch(e){}
- const jobs=MODELS.map((m,i)=>om(lat,lon,m).then(v=>({i,v,primary:i===0?1:0})));
+ const jobs=[
+  ...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),
+  met(lat,lon).then(v=>({i:3,v,nohour:1})),
+  wttr(lat,lon).then(v=>({i:4,v,nohour:1}))
+ ];
  const [all,aq]=await Promise.all([Promise.allSettled(jobs),aqiFetch(lat,lon).catch(()=>null)]);
+ noaaNws(lat,lon).catch(()=>null);
  const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
- S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:MODELS.map((_,i)=>i).filter(i=>!ok(all[i])),aqi:aq};
+ S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i])),aqi:aq};
  bref.classList.remove("spin");
  renderFavs();render();checkAlerts();
 }
@@ -456,62 +483,43 @@ function render(){
  if(!S.res.length){out.innerHTML=`<div class="card"><b>${l.nd}</b><br><span class="small">${l.nh}</span></div>`;return}
  const name=S.idx!=null?C[S.idx][ci()]:S.name;
  try{
- const res=S.res,V=res.map(r=>r.v),O=res.filter(r=>Array.isArray(r.v.dtime)&&r.v.dtime.length).map(r=>r.v);
- const primary=res.find(r=>r.primary)?.v||V[0];
- const richDaily=[...O].sort((a,b)=>(b.dtime?.length||0)-(a.dtime?.length||0))[0]||primary;
- const t=primary.t,f=primary.f??t;
- const ts=V.map(v=>v.t).filter(x=>x!=null&&!isNaN(x)),spread=ts.length?Math.max(...ts)-Math.min(...ts):0;
- const mainCode=primary.c!=null?wcat(primary.c):3,w=W(mainCode);
+ const res=S.res,V=res.map(r=>r.v),O=res.filter(r=>!r.nohour).map(r=>r.v);
+ const gfsItem=res.find(r=>r.i===0)?.v || O[0];
+ const base=gfsItem;
+ const t=gfsItem?.t ?? med(V.map(v=>v.t));
+ const f=gfsItem?.f ?? med(V.map(v=>v.f)) ?? t;
+ const ts=V.map(v=>v.t),spread=Math.max(...ts)-Math.min(...ts);
+ const codes=V.map(v=>v.c).filter(c=>c!=null).map(wcat),mainCode=gfsItem?.c!=null?wcat(gfsItem.c):(codes.length?mode(codes):3),w=W(mainCode);
 
  let hours=[];
- if(primary.htime&&primary.htime.length){
-  const hIdx=Math.max(0,primary.htime.findIndex(x=>x>=primary.time.slice(0,13)));
-  for(let i=hIdx;i<hIdx+12&&i<primary.htime.length;i++){
-   const isoH=primary.htime[i];
-   const hMedP=med(O.map(o=>{
-    const idx2=o.htime?o.htime.indexOf(isoH):i;
-    return idx2>=0?o.hp?.[idx2]:null;
-   }));
-   hours.push({time:isoH.slice(11,16),t:primary.ht?.[i],c:wcat(primary.hc?.[i]??3),p:primary.hp?.[i]??hMedP});
-  }
+ if(base){
+  const idx=Math.max(0,base.htime.findIndex(x=>x>=base.time.slice(0,13)));
+  for(let i=idx;i<idx+12&&i<base.htime.length;i++)
+   hours.push({time:base.htime[i].slice(11,16),t:base.ht?.[i]??med(O.map(o=>o.ht?.[i])),c:wcat(base.hc?.[i]??3),p:base.hp?.[i]??med(O.map(o=>o.hp?.[i]))});
  }
 
  let days=[];
- if(richDaily&&Array.isArray(richDaily.dtime)&&richDaily.dtime.length){
-  const count=Math.min(7,richDaily.dtime.length);
-  for(let i=0;i<count;i++){
-   const isoD=richDaily.dtime[i];
-   const dayCodes=[],dayMax=[],dayMin=[],dayProb=[];
-   O.forEach(o=>{
-    if(!Array.isArray(o.dtime))return;
-    const idxD=o.dtime.indexOf(isoD);
-    if(idxD<0)return;
-    if(o.dc?.[idxD]!=null&&!isNaN(o.dc[idxD]))dayCodes.push(wcat(o.dc[idxD]));
-    if(o.dmx?.[idxD]!=null&&!isNaN(o.dmx[idxD]))dayMax.push(o.dmx[idxD]);
-    if(o.dmn?.[idxD]!=null&&!isNaN(o.dmn[idxD]))dayMin.push(o.dmn[idxD]);
-    if(o.dp?.[idxD]!=null&&!isNaN(o.dp[idxD]))dayProb.push(o.dp[idxD]);
-   });
-   const pIdx=primary.dtime?primary.dtime.indexOf(isoD):-1;
+ if(base&&base.dtime){
+  for(let i=0;i<Math.min(7,base.dtime.length);i++){
    days.push({
-    dt:dayLabel(isoD,i),
-    c:pIdx>=0&&primary.dc?.[pIdx]!=null?wcat(primary.dc[pIdx]):(dayCodes.length?mode(dayCodes):3),
-    mx:pIdx>=0&&primary.dmx?.[pIdx]!=null?primary.dmx[pIdx]:med(dayMax),
-    mn:pIdx>=0&&primary.dmn?.[pIdx]!=null?primary.dmn[pIdx]:med(dayMin),
-    p:pIdx>=0&&primary.dp?.[pIdx]!=null?primary.dp[pIdx]:med(dayProb)
+    dt:dayLabel(base.dtime[i],i),
+    c:wcat(base.dc?.[i]??3),
+    mx:base.dmx?.[i]??med(O.map(o=>o.dmx?.[i])),
+    mn:base.dmn?.[i]??med(O.map(o=>o.dmn?.[i])),
+    p:base.dp?.[i]??med(O.map(o=>o.dp?.[i]))
    });
   }
  }
 
- const mx=primary.mx??days[0]?.mx??med(O.map(o=>o.mx));
- const mn=primary.mn??days[0]?.mn??med(O.map(o=>o.mn));
- const wind=primary.w,wdeg=primary.wd,pr=primary.p;
- const uv=primary.uv??med(O.map(o=>o.uv)),visM=primary.vis??med(O.map(o=>o.vis)),visKm=visM!=null?(visM/1000).toFixed(1):null;
+ const mx=base?.mx??med(O.map(o=>o.mx)),mn=base?.mn??med(O.map(o=>o.mn));
+ const wind=base?.w??med(V.map(v=>v.w)),wdeg=base?.wd??med(V.map(v=>v.wd)),pr=base?.p??med(V.map(v=>v.p));
+ const uv=base?.uv??med(O.map(o=>o.uv)),visM=base?.vis??med(O.map(o=>o.vis)),visKm=visM!=null?(visM/1000).toFixed(1):null;
  const uvi=uvInfo(uv);
  const aqi=S.aqi?aqiInfo(S.aqi.aqi):null;
  const adv=clothAdvice(f,mainCode);
 
- const kd=fx(wcat(mainCode),primary&&primary.day!=null?primary.day:1);
- document.body.className=primary&&primary.day===0?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
+ const kd=fx(wcat(mainCode),base?base.day:1);
+ document.body.className=base&&!base.day?"night":(kd=="rain"||kd=="storm"||kd=="fog")?"gray":kd=="snow"||t<=-5?"cold":t>=28?"hot":"";
  if(dark)document.body.classList.add("dark");
  const cold=Math.min(t,f),lv=cold<=-35?2:cold<=-25?1:0;FR=cold<=-10?1:0;
  if(FR)document.body.classList.add("frost");
@@ -519,9 +527,8 @@ function render(){
  const fp=FR?`<div class="pill fr">🥶 ${l.fr[FR&&cold<=-25?lv:0]} · ${T(cold)}<small>${l.ft}${cold<=-35?". "+l.fx:""}</small></div>`:"";
  const conf=spread<=1.5?[l.hi,"ok"]:spread<=3?[l.mid,""]:[l.lo,"bad"];
  const favOn=isFav(S);
- const medT=med(V.map(v=>v.t)),medF=med(V.map(v=>v.f))??medT,medW=med(V.map(v=>v.w));
 
- shareText=`📍 ${name}\n${w[2]} ${T(t)} (${l.feels}: ${T(f)}) — ${w[lang=="ru"?0:1]}\n↑${T(mx)} / ↓${T(mn)} | 💨 ${N(wind)} ${l.ms} ${windDir(wdeg)}\n💧 ${R(primary.h)}% | ☀️ УК: ${uvi[0]}`+(S.aqi?` | 🌿 AQI: ${Math.round(S.aqi.aqi)}`:"")+`\n${adv.ic} ${adv.txt}\n— ҚазАуаРайы`;
+ shareText=`📍 ${name} (NOAA GFS)\n${w[2]} ${T(t)} (${l.feels}: ${T(f)}) — ${w[lang=="ru"?0:1]}\n↑${T(mx)} / ↓${T(mn)} | 💨 ${N(wind)} ${l.ms} ${windDir(wdeg)}\n💧 ${R(base?.h??med(V.map(v=>v.h)))}% | ☀️ УК: ${uvi[0]}`+(S.aqi?` | 🌿 AQI: ${Math.round(S.aqi.aqi)}`:"")+`\n${adv.ic} ${adv.txt}\n— ҚазАуаРайы`;
  const waUrl="https://wa.me/?text="+encodeURIComponent(shareText);
 
  out.innerHTML=`
@@ -550,13 +557,13 @@ function render(){
  ${days.length?`<div class="card"><h2>${l.d7}</h2><div class="days">${days.map(d=>`<div class="day"><div>${d.dt}</div><div class="ic">${W(d.c)[2]}</div><div class="pp">${d.p!=null?`☔${R(d.p)}%`:""}</div><div class="rng"><span>${T(d.mx)}</span><span class="mn">${T(d.mn)}</span></div></div>`).join("")}</div></div>`:""}
 
  <div class="card"><div class="grid">
-  <div>💧 ${l.hum}<b>${R(primary.h)}%</b></div>
+  <div>💧 ${l.hum}<b>${R(base?.h??med(V.map(v=>v.h)))}%</b></div>
   <div>💨 ${l.wind}<b>${N(wind)} ${l.ms}</b></div>
   <div>🧭 ${l.wdir}<b>${windDir(wdeg)}</b></div>
   <div>☀️ ${l.uv}<b>${uvi[0]}</b><small>${uvi[1]}</small></div>
   <div>👀 ${l.vis}<b>${visKm!=null?visKm+" "+l.km:"—"}</b></div>
   <div>🌡️ ${l.pr}<b>${pr==null?"—":R(pr*0.750062)} ${l.mm}</b></div>
-  <div style="grid-column:span 2">🌅 ${l.sun}<b>${primary&&primary.sr?primary.sr.slice(11)+" / "+primary.ss.slice(11):"—"}</b></div>
+  <div style="grid-column:span 2">🌅 ${l.sun}<b>${base?base.sr.slice(11)+" / "+base.ss.slice(11):"—"}</b></div>
  </div></div>
 
  ${aqi?`<div class="card"><h2>${l.aqiT}</h2><div class="aqi-box"><div><b style="font-size:24px">${Math.round(S.aqi.aqi)}</b> <span style="opacity:.85;font-size:13px">PM2.5: ${N(S.aqi.pm25)} · PM10: ${N(S.aqi.pm10)}</span></div><span class="aqi-badge ${aqi[1]}">${aqi[0]}</span></div></div>`:""}
@@ -565,8 +572,8 @@ function render(){
   <table><tr><th>${l.src}</th><th>${l.tp}</th><th>${l.feels}</th><th>${l.wind}</th></tr>
   ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
   ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
-  <tr><td><b>${l.fin}</b></td><td><b>${T(medT)}</b></td><td><b>${T(medF)}</b></td><td><b>${N(medW)}</b></td></tr></table>
-  <div class="row"><span>${l.ns}: ${res.length}/${MODELS.length}</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
+  <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
+  <div class="row"><span>${l.ns}: ${res.length}/5</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div>
  </div>`;
  }catch(e){out.innerHTML=`<div class="card">${l.re}${e.message}</div>`}
 }
