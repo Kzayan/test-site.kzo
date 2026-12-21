@@ -43,6 +43,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:.2px}
 .big{font-size:100px;font-weight:200;line-height:1.05;margin:4px 0;text-shadow:0 4px 24px rgba(0,0,0,.15)}
 .sub{font-size:22px;font-weight:500}
 .small{opacity:.92;font-size:15px;line-height:1.6}
+.sync{margin-top:6px;font-size:12px;opacity:.82}
 .pill{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-size:15px}
 .share-row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .btn-act{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
@@ -156,6 +157,7 @@ const C=[["Астана","Астана",51.13,71.43],["Алматы","Алмат
 const D={
 kk:{
   ph:"Қала іздеу (мысалы: Қызылорда)",load:"NOAA GFS деректері жиналуда…",feels:"Сезіледі",wn:" (жел әсерінен салқын)",
+  sync:"24/7 автожаңарту · Соңғысы:",
   hr:"САҒАТТЫҚ БОЛЖАМ",d7:"7 КҮНДІК БОЛЖАМ",today:"Бүгін",wd:["Жс","Дс","Сс","Ср","Бс","Жм","Сб"],
   hum:"Ылғалдылық",wind:"Жел",ms:"м/с",wdir:"Жел бағыты",dirs:["С","СШ","Ш","ОШ","О","ОБ","Б","СБ"],
   uv:"УК-индекс",uvL:["Төмен","Орташа","Жоғары","Өте жоғары","Қауіпті"],
@@ -181,6 +183,7 @@ kk:{
 },
 ru:{
   ph:"Поиск города (например: Кызылорда)",load:"Загрузка данных NOAA GFS…",feels:"Ощущается",wn:" (из-за ветра холоднее)",
+  sync:"Автообновление 24/7 · Обновлено:",
   hr:"ПОЧАСОВОЙ ПРОГНОЗ",d7:"ПРОГНОЗ НА 7 ДНЕЙ",today:"Сегодня",wd:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],
   hum:"Влажность",wind:"Ветер",ms:"м/с",wdir:"Направление",dirs:["С","СВ","В","ЮВ","Ю","ЮЗ","З","СЗ"],
   uv:"УФ-индекс",uvL:["Низкий","Средний","Высокий","Очень высокий","Опасный"],
@@ -216,8 +219,9 @@ const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
 const g=(o,k,m)=>o[k]??o[k+"_"+m];
 const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal})};
 const OM=["gfs_seamless","icon_seamless","ecmwf_ifs025"];
+const AUTO_MS=600000,STALE_MS=300000;
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
-let lang="kk",S=null,favs=[],dark=0;
+let lang="kk",S=null,favs=[],dark=0,loading=false,lastSync=0;
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ru")?"ru":"kk")}catch(e){}
 try{favs=JSON.parse(localStorage.getItem("favs"))||[]}catch(e){favs=[]}
 try{dark=localStorage.getItem("dark")==="1"?1:0}catch(e){}
@@ -269,6 +273,12 @@ function dayLabel(iso,i){
   if(i===0)return L().today;
   const d=new Date(iso+"T12:00:00");
   return `${L().wd[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+function syncLabel(){
+  if(!lastSync)return "";
+  const d=new Date(lastSync);
+  const tm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0");
+  return `${L().sync} ${tm}`;
 }
 
 const favKey=(item)=>item.idx!=null?"i"+item.idx:`c${item.lat.toFixed(2)},${item.lon.toFixed(2)}`;
@@ -405,7 +415,6 @@ async function checkAlerts(){
  showAlerts();
 }
 setInterval(checkAlerts,300000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAlerts()});
 addEventListener("hashchange",showAlerts);
 const bn=document.getElementById("bn");
 if("Notification" in window){bn.textContent=Notification.permission==="granted"?"🔔":"🔕";bn.onclick=()=>Notification.requestPermission().then(p=>bn.textContent=p==="granted"?"🔔":"🔕")}else bn.style.display="none";
@@ -460,9 +469,11 @@ window.copyWeather=()=>{
   else toast(L().copied);
 };
 
-async function load(name,lat,lon,idx){
+async function load(name,lat,lon,idx,{silent=false}={}){
+ if(loading)return;
+ loading=true;
  const bref=document.getElementById("bref");bref.classList.add("spin");
- out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
+ if(!silent||!S)out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
  try{localStorage.setItem("city",JSON.stringify({idx,name,lat,lon}))}catch(e){}
  const jobs=[
   ...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),
@@ -472,7 +483,12 @@ async function load(name,lat,lon,idx){
  const [all,aq]=await Promise.all([Promise.allSettled(jobs),aqiFetch(lat,lon).catch(()=>null)]);
  noaaNws(lat,lon).catch(()=>null);
  const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
- S={idx,name,lat,lon,res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i])),aqi:aq};
+ const nextRes=all.filter(ok).map(r=>r.value);
+ if(nextRes.length||!S){
+  S={idx,name,lat,lon,res:nextRes,failed:[0,1,2,3,4].filter(i=>!ok(all[i])),aqi:aq};
+  if(nextRes.length)lastSync=Date.now();
+ }
+ loading=false;
  bref.classList.remove("spin");
  renderFavs();render();checkAlerts();
 }
@@ -539,6 +555,7 @@ function render(){
   <div class="big">${T(t)}</div>
   <div class="sub">${w[2]} ${w[lang=="ru"?0:1]}</div>
   <div class="small">${mx!=null?`↑${T(mx)} / ↓${T(mn)}<br>`:""}${l.feels}: ${T(f)}${t-f>=3?l.wn:""}</div>
+  <div class="sync">${syncLabel()}</div>
   ${fp}
   <div class="share-row">
     <a class="btn-act wa" href="${waUrl}" target="_blank" rel="noopener">📤 ${l.wa}</a>
@@ -601,6 +618,13 @@ q.onchange=async()=>{
   const d=await r.json();const kz=(d.results||[]).filter(x=>x.country_code==="KZ");
   if(kz[0])load(kz[0].name,kz[0].latitude,kz[0].longitude,null);else out.innerHTML=`<div class="card">${L().nf}</div>`}catch(e){out.innerHTML=`<div class="card">${L().se}</div>`}
 };
+function tickAuto(force=false){
+ if(!S||loading)return;
+ if(force||Date.now()-lastSync>=STALE_MS)load(S.name,S.lat,S.lon,S.idx,{silent:true});
+}
+setInterval(()=>tickAuto(true),AUTO_MS);
+addEventListener("online",()=>tickAuto(true));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tickAuto(false);checkAlerts()}});
 let s=null;try{s=JSON.parse(localStorage.getItem("city"))}catch(e){}
 ui();
 if(s&&s.lat!=null&&(s.idx==null||C[s.idx]))load(s.name,s.lat,s.lon,s.idx);else pick(0);
