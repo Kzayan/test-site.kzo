@@ -87,6 +87,7 @@ html.t-light #fx,html.t-light #sn{filter:brightness(.45)}
 html.t-light .sp{border-color:#d5dde7;border-top-color:#2a6fc0}
 .w2{grid-column:span 2}.act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.act .fb{margin-top:12px;padding:9px 14px;font-size:14px}
 .aqi{display:flex;gap:14px;align-items:center}.aqb{min-width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}.aqi b{font-size:17px}
+.nr .card,.nr .hero{animation:none}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes r{to{transform:rotate(360deg)}}
 </style>
@@ -149,7 +150,7 @@ const R=x=>x==null||isNaN(x)?"—":Math.round(x);
 const T=x=>x==null||isNaN(x)?"—":(Math.round(x)>0?"+":"")+Math.round(x)+"°";
 const N=(x,d=1)=>x==null||isNaN(x)?"—":(+x).toFixed(d);
 const g=(o,k,m)=>o[k]??o[k+"_"+m];
-const F=u=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(u,{signal:c.signal,cache:"no-store"})};
+const F=(u,ms=8000)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal,cache:"no-store"})};
 const OM=["icon_seamless","gfs_seamless","ecmwf_ifs025"];
 const q=document.getElementById("q"),sel=document.getElementById("sel"),out=document.getElementById("out");
 let lang="kk",S=null;
@@ -320,11 +321,10 @@ async function wttr(lat,lon){
  const r=await F(`https://wttr.in/${lat},${lon}?format=j1`);if(!r.ok)throw 0;const d=(await r.json()).current_condition[0];
  return{t:+d.temp_C,f:+d.FeelsLikeC,h:+d.humidity,w:d.windspeedKmph/3.6,p:+d.pressure,wd:+d.winddirDegree,uv:+d.uvIndex,vis:d.visibility*1000,c:wx((d.weatherDesc&&d.weatherDesc[0]&&d.weatherDesc[0].value)||"")};
 }
-const PRX=[u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u)];
+const PRX=[u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u),u=>"https://thingproxy.freeboard.io/fetch/"+u];
 async function metar(lat,lon){
  const u=`https://aviationweather.gov/api/data/metar?bbox=${(lat-.7).toFixed(2)},${(lon-1).toFixed(2)},${(lat+.7).toFixed(2)},${(lon+1).toFixed(2)}&format=json&hours=3`;
- let arr=null;
- for(const p of PRX){try{const r=await F(p(u));if(!r.ok)continue;arr=JSON.parse(await r.text());if(Array.isArray(arr))break}catch(e){}}
+ const arr=await Promise.any(PRX.map(p=>F(p(u),7000).then(async r=>{if(!r.ok)throw 0;const a=JSON.parse(await r.text());if(!Array.isArray(a))throw 0;return a}))).catch(()=>null);
  if(!Array.isArray(arr)||!arr.length)throw 0;
  const by={};arr.forEach(o=>{if(o.temp==null||o.obsTime==null)return;if(!by[o.icaoId]||o.obsTime>by[o.icaoId].obsTime)by[o.icaoId]=o});
  const near=Object.values(by).map(o=>({o,d:hav(lat,lon,o.lat,o.lon)})).filter(x=>x.d<=60).sort((a,b)=>a.d-b.d)[0];
@@ -341,16 +341,22 @@ async function aq(lat,lon){const r=await F(`https://air-quality-api.open-meteo.c
 let LT=0;
 async function load(name,lat,lon,idx,silent){
  const tok=++LT;
- const aqP=aq(lat,lon).catch(()=>null);
+ if(!silent){out.classList.remove("nr");}
  if(!silent)out.innerHTML=`<div class="load"><div class="sp"></div><div class="small">${L().load}</div></div>`;
  try{localStorage.setItem("city",JSON.stringify({idx,name,lat,lon}))}catch(e){}
- const jobs=[...OM.map((m,i)=>om(lat,lon,m).then(v=>({i,v}))),met(lat,lon).then(v=>({i:3,v,nohour:1})),wttr(lat,lon).then(v=>({i:4,v,nohour:1})),metar(lat,lon).then(v=>({i:5,v,nohour:1,obs:1}))];
- const all=await Promise.allSettled(jobs);
- const ok=r=>r.status==="fulfilled"&&r.value.v.t!=null&&!isNaN(r.value.v.t);
- const nS={idx,name,lat,lon,aq:await aqP,ts:Date.now(),res:all.filter(ok).map(r=>r.value),failed:[0,1,2,3,4].filter(i=>!ok(all[i]))};
- if(tok!==LT||(silent&&!nS.res.length))return;
- S=nS;render();checkAlerts();
+ const res=[],failed=[];let aqv=null,first=true;
+ const upd=fin=>{
+  if(tok!==LT||!res.length||(silent&&!fin))return;
+  S={idx,name,lat,lon,aq:aqv,ts:Date.now(),res:[...res].sort((a,b)=>a.i-b.i),failed:[...failed]};
+  render();out.classList.add("nr");if(first){first=false;checkAlerts()}};
+ const run=(i,p,x)=>p.then(v=>{if(v.t==null||isNaN(v.t))throw 0;res.push({i,v,...x});upd()}).catch(()=>{failed.push(i)});
+ aq(lat,lon).then(a=>{aqv=a;upd()}).catch(()=>{});
+ await Promise.allSettled([...OM.map((m,i)=>run(i,om(lat,lon,m),{})),run(3,met(lat,lon),{nohour:1}),run(4,wttr(lat,lon),{nohour:1}),run(5,metar(lat,lon),{nohour:1,obs:1})]);
+ if(tok!==LT)return;
+ if(!res.length){if(!silent){S={idx,name,lat,lon,aq:null,ts:Date.now(),res:[],failed:[]};render()}return}
+ upd(true);
 }
+
 function reload(){if(S)load(S.name,S.lat,S.lon,S.idx,true)}
 function updTxt(){if(!S||!S.ts)return"";const d=new Date(S.ts),a=Date.now()-S.ts;return `🔄 ${L().upd}: ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}${a>30*6e4?" ⚠️":""}`}
 setInterval(()=>{const e=document.getElementById("upd");if(e)e.textContent=updTxt()},30000);
@@ -424,7 +430,7 @@ function render(){
  ${res.map(r=>`<tr><td>${l.s[r.i]}</td><td>${T(r.v.t)}</td><td>${T(r.v.f)}</td><td>${N(r.v.w)}</td></tr>`).join("")}
  ${S.failed.map(i=>`<tr><td>${l.s[i]}</td><td colspan="3" class="bad">${l.na}</td></tr>`).join("")}
  <tr><td><b>${l.fin}</b></td><td><b>${T(t)}</b></td><td><b>${T(f)}</b></td><td><b>${N(wind)}</b></td></tr></table>
- <div class="row"><span>${l.ns}: ${res.length}/${ob?6:5}</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div></div>`;
+ <div class="row"><span>${l.ns}: ${res.length}/6</span><span>${l.ag}: <b class="${conf[1]}">${conf[0]}</b> (Δ${N(spread)}°)</span></div></div>`;
  }catch(e){out.innerHTML=`<div class="card">${l.re}${e.message}</div>`}
 }
 function ui(){
