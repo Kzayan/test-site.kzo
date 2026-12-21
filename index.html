@@ -184,14 +184,14 @@ const bn=document.getElementById("bn");
 if("Notification" in window){bn.textContent=Notification.permission==="granted"?"🔔":"🔕";bn.onclick=()=>Notification.requestPermission().then(p=>bn.textContent=p==="granted"?"🔔":"🔕")}else bn.style.display="none";
 
 // ================= AI провайдерлер =================
-const PRESET_KEYS={teamo:"sk-teamo-a9f9aca009743584e5cbc1f36732f6a984f8fe5b521acd9b",or:"",gemini:"",groq:""};
+const PRESET_KEYS={teamo:"sk-d33c26706689bf96d3b62a0d48a471868c2bb0aa9982b5dd931d22c7c878967b",or:"",gemini:"",groq:""};
 const PV=[
- {id:"teamo",n:"Teamo AI",k:1,u:"https://api.teamo.ai/v1/chat/completions",m:["gpt-4o-mini","gpt-4.1-mini"]},
+ {id:"teamo",n:"TeamoRouter",k:1,u:"https://api.teamorouter.com/v1/chat/completions",m:["gpt-4o-mini","gpt-4.1-mini"]},
  {id:"or",n:"OpenRouter (:free)",k:1,u:"https://openrouter.ai/api/v1/chat/completions",m:["openrouter/free","google/gemma-4-26b-a4b-it:free"]},
  {id:"gemini",n:"Google Gemini",k:1,u:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",m:["gemini-2.5-flash","gemini-2.5-flash-lite"]},
  {id:"groq",n:"Groq",k:1,u:"https://api.groq.com/openai/v1/chat/completions",m:["llama-3.3-70b-versatile","openai/gpt-oss-20b"]}
 ];
-const KL={teamo:"https://teamo.ai",or:"https://openrouter.ai/keys",gemini:"https://aistudio.google.com/apikey",groq:"https://console.groq.com/keys"};
+const KL={teamo:"https://teamorouter.com",or:"https://openrouter.ai/keys",gemini:"https://aistudio.google.com/apikey",groq:"https://console.groq.com/keys"};
 const sk=id=>{try{return localStorage.getItem("k_"+id)||""}catch(e){return""}};
 const gk=id=>sk(id)||PRESET_KEYS[id]||"";
 const active=()=>PV.filter(p=>!p.k||gk(p.id));
