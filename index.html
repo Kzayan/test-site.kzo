@@ -2,6 +2,7 @@
 <html lang="kk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кәріс тілі · 한국어</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
   --bg:#f5f4fb; --card:#fff; --fg:#1a1e2e; --mut:#8388a0; --line:#e3e0ef;
@@ -275,6 +276,29 @@ input[type=range]{width:120px;accent-color:var(--pri)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 </style></head><body><main id="app"></main>
 <script>
+/* ============ TELEGRAM SUPPORT ============ */
+const IS_TG = !!(window.Telegram && window.Telegram.WebApp);
+if(IS_TG){
+  try{
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+    if(window.Telegram.WebApp.setHeaderColor) window.Telegram.WebApp.setHeaderColor('#f5f4fb');
+  }catch(e){}
+}
+
+let audioUnlocked = false;
+function unlockAudio(){
+  if(audioUnlocked) return;
+  audioUnlocked = true;
+  try{
+    const a = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+    a.volume = 0; a.play().catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('click', unlockAudio, {capture:true});
+document.addEventListener('touchstart', unlockAudio, {capture:true});
+document.addEventListener('pointerdown', unlockAudio, {capture:true});
+
 /* ============ TRANSLATIONS ============ */
 const T = {
   kk: {
@@ -325,7 +349,7 @@ const T = {
     flash_hint:"Картаны аудару үшін басыңыз", again:"Қайталау керек", know:"Білемін",
     daily_quests:"Күнделікті тапсырмалар", all_done:"Барлығы орындалды!",
     reward_claimed:"Сыйлық алынды", claim:"Алу", claimed:"Алынды",
-    q_quests:"Тапсырма", grammar_examples:"Мысалдар",
+    q_quests:"Тапсырма", grammar_examples:"Мысалдар", rules:"Ережелер",
     numbers_hint:"Екі жүйе: Sino (漢) және Native (고유어)",
     sino_numbers:"Sino-корей (система 漢)", native_numbers:"Native-корей (жергілікті)"
   },
@@ -377,7 +401,7 @@ const T = {
     flash_hint:"Нажмите, чтобы перевернуть", again:"Повторить", know:"Знаю",
     daily_quests:"Ежедневные задания", all_done:"Всё выполнено!",
     reward_claimed:"Награда получена", claim:"Получить", claimed:"Получено",
-    q_quests:"Задание", grammar_examples:"Примеры",
+    q_quests:"Задание", grammar_examples:"Примеры", rules:"Правила",
     numbers_hint:"Две системы: Sino (漢) и Native (고유어)",
     sino_numbers:"Sino-корейские (漢)", native_numbers:"Native-корейские (исконные)"
   },
@@ -429,7 +453,7 @@ const T = {
     flash_hint:"Картаны оодаруу үчүн басыңыз", again:"Кайталоо керек", know:"Билем",
     daily_quests:"Күнүмдүк тапшырмалар", all_done:"Баары аткарылды!",
     reward_claimed:"Сыйлык алынды", claim:"Алуу", claimed:"Алынды",
-    q_quests:"Тапшырма", grammar_examples:"Мисалдар",
+    q_quests:"Тапшырма", grammar_examples:"Мисалдар", rules:"Эрежелер",
     numbers_hint:"Эки система: Sino (漢) жана Native (고유어)",
     sino_numbers:"Sino-корей (漢 система)", native_numbers:"Native-корей (жергиликтүү)"
   },
@@ -481,7 +505,7 @@ const T = {
     flash_hint:"Kartani aylantirish uchun bosing", again:"Takrorlash kerak", know:"Bilaman",
     daily_quests:"Kunlik vazifalar", all_done:"Hammasi bajarildi!",
     reward_claimed:"Mukofot olindi", claim:"Olish", claimed:"Olingan",
-    q_quests:"Vazifa", grammar_examples:"Misollar",
+    q_quests:"Vazifa", grammar_examples:"Misollar", rules:"Qoidalar",
     numbers_hint:"Ikki tizim: Sino (漢) va Native (고유어)",
     sino_numbers:"Sino-koreys (漢 tizimi)", native_numbers:"Native-koreys (tub so'zlar)"
   },
@@ -533,7 +557,7 @@ const T = {
     flash_hint:"Tap to flip", again:"Again", know:"Know it",
     daily_quests:"Daily quests", all_done:"All done!",
     reward_claimed:"Reward claimed", claim:"Claim", claimed:"Claimed",
-    q_quests:"Quest", grammar_examples:"Examples",
+    q_quests:"Quest", grammar_examples:"Examples", rules:"Rules",
     numbers_hint:"Two systems: Sino (漢) and Native (고유어)",
     sino_numbers:"Sino-Korean (漢 system)", native_numbers:"Native-Korean"
   },
@@ -585,7 +609,7 @@ const T = {
     flash_hint:"Çevirmek için dokunun", again:"Tekrar", know:"Biliyorum",
     daily_quests:"Günlük görevler", all_done:"Hepsi tamamlandı!",
     reward_claimed:"Ödül alındı", claim:"Al", claimed:"Alındı",
-    q_quests:"Görev", grammar_examples:"Örnekler",
+    q_quests:"Görev", grammar_examples:"Örnekler", rules:"Kurallar",
     numbers_hint:"İki sistem: Sino (漢) ve Native (고유어)",
     sino_numbers:"Sino-Kore (漢 sistemi)", native_numbers:"Native-Kore (öz)"
   }
@@ -1052,7 +1076,7 @@ const QUESTS = [
    goal:50, check:()=>S.dailyXP, key:"xp"}
 ];
 
-/* ============ ACHIEVEMENTS (expanded) ============ */
+/* ============ ACHIEVEMENTS ============ */
 const ACHS = [
   {id:"first", ico:"🌱", t:{kk:"Алғашқы қадам",ru:"Первый шаг",ky:"Биринчи кадам",uz:"Birinchi qadam",en:"First step",tr:"İlk adım"},
    d:{kk:"Бірінші сабақты бітір",ru:"Заверши первый урок",ky:"Биринчи сабакты бүтүр",uz:"Birinchi darsni tugat",en:"Complete first lesson",tr:"İlk dersi tamamla"},
@@ -1108,7 +1132,7 @@ const ACHS = [
   {id:"corr500", ico:"💪", t:{kk:"500 дұрыс",ru:"500 верно",ky:"500 туура",uz:"500 to'g'ri",en:"500 correct",tr:"500 doğru"},
    d:{kk:"500 дұрыс жауап",ru:"500 верных",ky:"500 туура жооп",uz:"500 to'g'ri javob",en:"500 correct answers",tr:"500 doğru cevap"},
    c:()=>S.stats.correct>=500},
-  {id:"dict", ico:"📖", t:{kk:"Сөздікші",ru:"Словарник",ky:"Сөздүктү ач",uz:"Lug'atchi",en:"Dictionary",tr:"Sözlükçü"},
+  {id:"dict", ico:"📖", t:{kk:"Сөздікші",ru:"Словарник",ky:"Сөздүкчү",uz:"Lug'atchi",en:"Dictionary",tr:"Sözlükçü"},
    d:{kk:"Сөздікті аш",ru:"Открой словарь",ky:"Сөздүктү ач",uz:"Lug'atni och",en:"Open dictionary",tr:"Sözlüğü aç"},
    c:()=>!!S.seen.dict},
   {id:"grammar", ico:"📐", t:{kk:"Грамматик",ru:"Грамматик",ky:"Грамматик",uz:"Grammatikachi",en:"Grammarian",tr:"Dilbilgici"},
@@ -1149,7 +1173,7 @@ const ACHS = [
    c:()=>S.seen.early}
 ];
 
-/* ============ VIDEOS (expanded) ============ */
+/* ============ VIDEOS ============ */
 const VIDEOS = [
   {id:"ttmik", cat:"learn", ico:"📺", url:"https://www.youtube.com/@TalkToMeInKorean",
    t:{kk:"Talk To Me In Korean", ru:"Talk To Me In Korean", ky:"Talk To Me In Korean", uz:"Talk To Me In Korean", en:"Talk To Me In Korean", tr:"Talk To Me In Korean"},
@@ -1265,16 +1289,41 @@ function daysLabel(n){
 let voice; const findVoice = ()=>{ if(window.speechSynthesis) voice = speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)); };
 findVoice(); if(window.speechSynthesis) speechSynthesis.onvoiceschanged = findVoice;
 
+/* ============ AUDIO (FIXED FOR TELEGRAM) ============ */
+let tgAudio = null;
 function say(it){
-  if(!window.speechSynthesis){ alertLine(t("no_speech")); return; }
-  findVoice(); speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(Array.isArray(it) ? (it[4]||it[0]) : it);
-  u.lang="ko-KR"; u.rate=.75; if(voice) u.voice=voice;
-  speechSynthesis.speak(u);
-  // track listens
+  const text = Array.isArray(it) ? (it[4]||it[0]) : String(it);
   S.dailyStats.listens++;
   save();
+
+  if(IS_TG){
+    try{
+      if(tgAudio){
+        try{ tgAudio.pause(); tgAudio = null; }catch(e){}
+      }
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=ko&client=tw-ob`;
+      tgAudio = new Audio(url);
+      tgAudio.volume = 1;
+      const p = tgAudio.play();
+      if(p && p.catch){
+        p.catch(()=>{ sayNative(text); });
+      }
+    }catch(e){ sayNative(text); }
+    return;
+  }
+  sayNative(text);
 }
+
+function sayNative(text){
+  if(!window.speechSynthesis){ alertLine(t("no_speech")); return; }
+  findVoice();
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR"; u.rate = .75; if(voice) u.voice = voice;
+  try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+  speechSynthesis.speak(u);
+}
+
 function alertLine(msg){ const n=$("#note"); if(n) n.textContent=msg; }
 
 let ac;
@@ -1282,6 +1331,7 @@ function beep(ok){
   if(S.sound===false) return;
   try{
     ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state === "suspended") ac.resume();
     (ok?[660,880]:[220,160]).forEach((f,i)=>{
       const o=ac.createOscillator(), g=ac.createGain(), tm=ac.currentTime+i*.11;
       o.frequency.value=f; g.gain.setValueAtTime(.12,tm);
@@ -1307,7 +1357,6 @@ function touchDay(){
     S.questsClaimed = {};
     save();
   }
-  // Track time of day
   const h = new Date().getHours();
   if(h >= 22 || h < 5) S.seen.night = true;
   if(h >= 5 && h < 9) S.seen.early = true;
@@ -1591,6 +1640,24 @@ function home(){
     d.firstChild.onclick = boss;
     $(".path").append(d);
   }
+
+  /* ===== INSTAGRAM LINK ===== */
+  const igWrap = document.createElement("div");
+  igWrap.style.cssText = "text-align:center;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)";
+  igWrap.innerHTML = `
+    <a href="https://instagram.com/ayan_jenisuly" target="_blank" rel="noopener noreferrer"
+       style="display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:14px;
+              background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+              color:#fff;text-decoration:none;font-weight:800;font-size:13px;
+              box-shadow:0 10px 24px -10px rgba(220,39,67,.6)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+      </svg>
+      @ayan_jenisuly
+    </a>`;
+  app.append(igWrap);
 }
 
 function cards(box, items){
@@ -1740,7 +1807,7 @@ function renderListen(q, Q){
     <div class="stage" style="min-height:110px"><div class="big" style="font-size:44px">🎧</div></div>
     <button class="say" aria-label="${esc(t("listen_btn"))}">🔊</button>`;
   Q.querySelector(".say").onclick = ()=>say(it);
-  say(it);
+  if(!IS_TG) say(it);
   const pool = G.lessonIdx>=0 ? LESSONS[G.lessonIdx].items : allWordItems();
   const others = mix(pool.filter(o=>o!==it)).slice(0, 3);
   const opts = mix([it, ...others]);
@@ -1832,9 +1899,14 @@ function result(ok, it){
       <p><b>${esc(it[0])}</b> <span class="mut">[${esc(it[1])}]</span><br>${esc(mean(it))}</p>
       <button class="main">${esc(t("continue"))}</button>
     </div>`;
-  fb.querySelector("button").onclick = next;
+  fb.querySelector("button").onclick = ()=>{
+    if(IS_TG) say(it);
+    next();
+  };
   fb.scrollIntoView({behavior:"smooth", block:"nearest"});
-  setTimeout(()=>say(it), ok ? 250 : 400);
+  if(!IS_TG){
+    setTimeout(()=>say(it), ok ? 250 : 400);
+  }
 }
 
 function end(win){
@@ -1939,7 +2011,6 @@ function matching(){
       if(selected.btn === btn){ btn.classList.remove("sel"); selected = null; return; }
       attempts++;
       if(selected.it[0] === it[0]){
-        // Match
         beep(true);
         btn.classList.remove("sel");
         selected.btn.classList.remove("sel");
